@@ -38,7 +38,7 @@ flowchart TD
     EGGNOG --> GFF["Annotated Chr3\n.gff + proteins"]
 
     %% ── RNA BRANCH ──
-    QC5 --> MAP["RNA mapping\nSTARs"]
+    QC5 --> MAP["RNA mapping\nSTAR"]
     GFF -.->|reference .gff| MAP
     MAP --> COUNT["Read counting\nfeatureCounts"]
     GFF -.->|reference .gff| COUNT
@@ -56,13 +56,8 @@ flowchart TD
     class ASM,POL slow
 ```
 
-**Legend**
-- Gray — input/output data files
-- Green — analysis steps
-- Amber — evaluation / results
-- Red — long-running jobs (submit as batch on UPPMAX)
-- Dashed arrows — file dependencies between branches
+Tools used and time estimates
 
-time checkpoint (appendix)
+Tool, Purpose, Input, Output, Duration, Deadline
 
-data management plan
+data management plan (folder structure)
