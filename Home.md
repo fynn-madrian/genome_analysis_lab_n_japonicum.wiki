@@ -33,7 +33,7 @@ flowchart TD
     POL --> EVAL["Assembly evaluation\nQUAST + BUSCO"]
     EVAL --> MASK["Repeat masking\nRepeatMasker\n~1.5h / 4 cores"]
     MASK --> BRAKER["Structural annotation\nBRAKER2\n~3h / 16 cores"]
-    QC5 -.->|EST evidence| BRAKER
+
     BRAKER --> EGGNOG["Functional annotation\neggNOG-mapper\n~2h"]
     EGGNOG --> GFF["Annotated Chr3\n.gff + proteins"]
 
