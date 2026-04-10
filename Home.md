@@ -56,8 +56,12 @@ flowchart TD
     class ASM,POL slow
 ```
 
-Tools used and time estimates
+## Tools used and time estimates
 
-Tool, Purpose, Input, Output, Duration, Deadline
+| Tool | Purpose | Input | Output | Duration | Deadline |
+|------|---------|-------|--------|----------|----------|
+| Example tool | Does something | Raw reads | Trimmed reads | 10 min | Jan 1 |
+|------|---------|-------|--------|----------|----------|
+| Example tool | Does something | Raw reads | Trimmed reads | 10 min | Jan 1 |
 
 data management plan (folder structure)
