@@ -28,7 +28,7 @@ flowchart TD
     ASM --> POL
     POL --> EVAL["Assembly evaluation\nQUAST + BUSCO"]
     EVAL --> MASK["Repeat masking\nRepeatMasker"]
-    MASK --> BRAKER["Structural annotation\nBRAKER2"]
+    MASK --> BRAKER["Structural annotation\nBRAKER3"]
 
     BRAKER --> EGGNOG["Functional annotation\neggNOG-mapper"]
     EGGNOG --> GFF["Annotated Chr3\n.gff"]
@@ -63,8 +63,8 @@ flowchart TD
 | Pilon | Assembly polishing | Draft assembly + Illumina reads | Polished assembly | 12h | Apr 15 |
 | QUAST + BUSCO | Assembly evaluation | Polished assembly | Assembly quality metrics | 30 min | Apr 15 |
 | RepeatMasker | Repeat masking | Polished assembly | Masked assembly | 2h | Apr 16 |
-| BRAKER2 | Structural annotation | Masked assembly + trimmed RNA-seq reads | Gene predictions | 3h | Apr 17 |
-| eggNOG-mapper | Functional annotation | Predicted proteins from BRAKER2 | Annotated gene functions | 2h | Apr 18 |
+| BRAKER3 | Structural annotation | Masked assembly + trimmed RNA-seq reads | Gene predictions | 3h | Apr 17 |
+| eggNOG-mapper | Functional annotation | Predicted proteins from BRAKER3 | Annotated gene functions | 2h | Apr 18 |
 | STAR | RNA-seq mapping | Trimmed RNA-seq reads + gene annotation | Aligned reads | ~12h combined with featureCounts | Apr 21 |
 | featureCounts | Read counting | Aligned reads + gene annotation | Read count matrix | (included in STAR estimate above) | Apr 21 |
 | DESeq2 (R) | Differential expression analysis | Read count matrix + sample metadata | DE genes, plots | 30 min | Apr 22 |
