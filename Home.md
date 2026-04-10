@@ -58,32 +58,22 @@ flowchart TD
 
 ## Tools used and time estimates
 
+
 | Software | Analysis | Input | Output | Duration | Deadline |
-|------|---------|-------|--------|----------|----------|
-| FastQC  | Reads Quality Control | Raw reads (RNA-seq, Illumina, Nanopore) | Quality Metrics | 20 min | Apr 13 |
-|------|---------|-------|--------|----------|----------|
-| Trimmomatic | Reads trimming | Raw reads (RNA-seq, Illumina) | Trimmed reads | 2h | Apr 13 |
-|------|---------|-------|--------|----------|----------|
-| FastQC | Trimmed Quality Control | Trimmed reads (RNA-seq, Illumina) | Quality Metrics | 20 min | Apr 13 |
-|------|---------|-------|--------|----------|----------|
-| Flye | Genome assembly | long reads | assembled genome | 5h | Apr 14 |
-|------|---------|-------|--------|----------|----------|
-| Pilon | Assembly polishing | assembled genome | polished assembled genome | 12h | Apr 15 |
-|------|---------|-------|--------|----------|----------|
-| QUAST + BUSCO | Assembly evaluation | polished assembled genome | evaluation metrics | 30 mins | Apr 15 |
-|------|---------|-------|--------|----------|----------|
-| RepeatMasker | Repeat masking | polished assembled genome | polished assembled genome (masked) | 2h | Apr 17 |
-|------|---------|-------|--------|----------|----------|
-| BRAKER2 | Structural annotation |  |  | 3h | Apr 18 |
-|------|---------|-------|--------|----------|----------|
-| eggNOG-mapper | Functional annotation |  |  | 2h | Apr 19 |
-|------|---------|-------|--------|----------|----------|
-| STAR | RNA mapping |  |  | 15 min | Apr 19 |
-|------|---------|-------|--------|----------|----------|
-| featureCounts | Read counting |  |  | 12h | Apr 22 |
-|------|---------|-------|--------|----------|----------|
-| Differential expression | DESeq2 (R) | Differential expression |  |  | 30 min | Apr 22 |
-
-
+|----------|----------|-------|--------|----------|----------|
+| FastQC | Quality control | Raw reads (RNA-seq, Illumina, Nanopore) | Quality reports | 20 min | Apr 13 |
+| Trimmomatic | Read trimming | Raw reads (RNA-seq, Illumina) | Trimmed reads | 2h | Apr 13 |
+| FastQC | Quality control (post-trim) | Trimmed reads (RNA-seq, Illumina) | Quality reports | 20 min | Apr 13 |
+| Flye | Genome assembly | Nanopore reads | Draft assembly | 5h | Apr 14 |
+| Pilon | Assembly polishing | Draft assembly + Illumina reads | Polished assembly | 12h | Apr 15 |
+| QUAST + BUSCO | Assembly evaluation | Polished assembly | Assembly quality metrics | 30 min | Apr 15 |
+| STAR | RNA-seq mapping for annotation | Trimmed RNA-seq reads + polished assembly | Splice junctions, alignments | 15 min | Apr 16 |
+| RepeatMasker | Repeat masking | Polished assembly | Masked assembly | 2h | Apr 17 |
+| BRAKER2 | Structural annotation | Masked assembly + RNA-seq alignments | Gene predictions | 3h | Apr 18 |
+| eggNOG-mapper | Functional annotation | Predicted proteins from BRAKER2 | Annotated gene functions | 2h | Apr 19 |
+| STAR | RNA-seq mapping for expression | Trimmed RNA-seq reads + annotated assembly | Aligned reads | ~12h combined with featureCounts | Apr 21 |
+| featureCounts | Read counting | Aligned reads + gene annotation | Read count matrix | (included in STAR estimate above) | Apr 21 |
+| DESeq2 (R) | Differential expression analysis | Read count matrix + sample metadata | DE genes, plots | 30 min | Apr 22 |
+```
 
 data management plan (folder structure)
