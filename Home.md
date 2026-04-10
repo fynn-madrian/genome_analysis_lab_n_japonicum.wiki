@@ -35,7 +35,7 @@ flowchart TD
     MASK --> BRAKER["Structural annotation\nBRAKER2"]
 
     BRAKER --> EGGNOG["Functional annotation\neggNOG-mapper"]
-    EGGNOG --> GFF["Annotated Chr3\n.gff + proteins"]
+    EGGNOG --> GFF["Annotated Chr3\n.gff"]
 
     %% ── RNA BRANCH ──
     QC5 --> MAP["RNA mapping\nSTAR"]
@@ -58,10 +58,32 @@ flowchart TD
 
 ## Tools used and time estimates
 
-| Tool | Purpose | Input | Output | Duration | Deadline |
+| Software | Analysis | Input | Output | Duration | Deadline |
 |------|---------|-------|--------|----------|----------|
-| Example tool | Does something | Raw reads | Trimmed reads | 10 min | Jan 1 |
+| FastQC  | Reads Quality Control | Raw reads (RNA-seq, Illumina, Nanopore) | Quality Metrics | 20 min | Apr 13 |
 |------|---------|-------|--------|----------|----------|
-| Example tool | Does something | Raw reads | Trimmed reads | 10 min | Jan 1 |
+| Trimmomatic | Reads trimming | Raw reads (RNA-seq, Illumina) | Trimmed reads | 2h | Apr 13 |
+|------|---------|-------|--------|----------|----------|
+| FastQC | Trimmed Quality Control | Trimmed reads (RNA-seq, Illumina) | Quality Metrics | 20 min | Apr 13 |
+|------|---------|-------|--------|----------|----------|
+| Flye | Genome assembly | long reads | assembled genome | 5h | Apr 14 |
+|------|---------|-------|--------|----------|----------|
+| Pilon | Assembly polishing | assembled genome | polished assembled genome | 12h | Apr 15 |
+|------|---------|-------|--------|----------|----------|
+| QUAST + BUSCO | Assembly evaluation | polished assembled genome | evaluation metrics | 30 mins | Apr 15 |
+|------|---------|-------|--------|----------|----------|
+| RepeatMasker | Repeat masking | polished assembled genome | polished assembled genome (masked) | 2h | Apr 17 |
+|------|---------|-------|--------|----------|----------|
+| BRAKER2 | Structural annotation |  |  | 3h | Apr 18 |
+|------|---------|-------|--------|----------|----------|
+| eggNOG-mapper | Functional annotation |  |  | 2h | Apr 19 |
+|------|---------|-------|--------|----------|----------|
+| STAR | RNA mapping |  |  | 15 min | Apr 19 |
+|------|---------|-------|--------|----------|----------|
+| featureCounts | Read counting |  |  | 12h | Apr 22 |
+|------|---------|-------|--------|----------|----------|
+| Differential expression | DESeq2 (R) | Differential expression |  |  | 30 min | Apr 22 |
+
+
 
 data management plan (folder structure)
