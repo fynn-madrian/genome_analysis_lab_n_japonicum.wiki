@@ -62,8 +62,9 @@ flowchart TD
 | Flye | Genome assembly | Nanopore reads | Draft assembly | 5h | Apr 15 |
 | Pilon | Assembly polishing | Draft assembly + Illumina reads | Polished assembly | 12h | Apr 21 |
 | QUAST + BUSCO | Assembly evaluation | Polished assembly | Assembly quality metrics | 30 min | Apr 21 |
-| RepeatMasker | Repeat masking | Polished assembly | Masked assembly | 2h | Apr 16 |
-| BRAKER | Structural annotation | Masked assembly + trimmed RNA-seq reads | Gene predictions | 3h | Apr 17 |
+| Trinity | RNA assembly | Trimmed RNA-seq reads | Assembled transcripts | 6h | Apr 21 |
+| RepeatMasker | Repeat masking | Polished assembly | Masked assembly | 2h | Apr 24 |
+| BRAKER | Structural annotation | Masked assembly + Trinity transcripts | Gene prdictions | 3h | Apr 28 |
 | eggNOG-mapper | Functional annotation | Predicted proteins from BRAKER | Annotated gene functions | 2h | Apr 28 |
 | STAR | RNA-seq mapping | Trimmed RNA-seq reads + gene annotation | Aligned reads | ~12h combined with featureCounts | May 11 |
 | featureCounts | Read counting | Aligned reads + gene annotation | Read count matrix | (included in STAR estimate above) | May 19 |
