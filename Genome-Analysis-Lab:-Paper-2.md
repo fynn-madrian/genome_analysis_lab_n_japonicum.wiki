@@ -1,11 +1,8 @@
 # Chromosome-level genome assembly of Niphotrichum japonicum provides new insights into heat stress responses in mosses
 
 ## Goal:
-assemble and annotate part of the genome (chromosome 3)
-expression analysis in different heat related conditions
-identify duplicates
-
-How was data/tissues gathered
+Use the raw read data provided to assemble and annotate part of the genome.
+Paired with the transcriptomic data gathered under different heat related conditions, identify relevant genes.
 
 ## Project Plan – *Niphotrichum japonicum* Chr3
 
@@ -76,7 +73,14 @@ flowchart TD
 
 project/
 ├── data/
+│   ├── metadata/
 │   ├── raw/
+│   │   ├──genomics_chr3_data/
+│   │   └──transcriptomic_data/
 │   └── processed/
+│       ├──trimmed/
+│       ├──assembled/
+│       ├──polished/
+│       └──annotated/
 ├── results/
 └── scripts/
