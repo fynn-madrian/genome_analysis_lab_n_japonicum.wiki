@@ -73,9 +73,9 @@ flowchart TD
 | RepeatMasker | Repeat masking | Polished assembly | Masked assembly | 2h | Apr 24 |
 | BRAKER | Structural annotation | Masked assembly + Trinity transcripts | Gene prdictions | 3h | Apr 28 |
 | eggNOG-mapper | Functional annotation | Predicted proteins from BRAKER | Annotated gene functions | 2h | Apr 28 |
-| STAR | RNA-seq mapping | Trimmed RNA-seq reads + gene annotation | Aligned reads | ~12h combined with featureCounts | May 11 |
-| featureCounts | Read counting | Aligned reads + gene annotation | Read count matrix | (included in STAR estimate above) | May 19 |
-| DESeq2 (R) | Differential expression analysis | Read count matrix + sample metadata | DE genes, plots | 30 min | May 19 |
+| STAR | RNA-seq mapping | Trimmed RNA-seq reads + gene annotation | Aligned reads | 15 min | May 11 |
+| featureCounts | Read counting | Aligned reads + gene annotation | Read count matrix | 12h | May 19 |
+| DESeq2 (R) | Differential expression analysis | Read count matrix + sample metadata | DE genes, plots | 10 min | May 19 |
 
 ## Data management plan
 note: data not stored in home directory due to size limitations
