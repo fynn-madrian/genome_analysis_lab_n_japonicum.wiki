@@ -78,7 +78,7 @@ flowchart TD
 | DESeq2 (R) | Differential expression analysis | Read count matrix + sample metadata | DE genes, plots | 30 min | May 19 |
 
 ## Data management plan
-`note: data will not be stores in home directory as it is limited.
+note: data not stored in home directory due to size limitations
 
 project/
 ├── data/
@@ -91,5 +91,7 @@ project/
 │       ├──assembled/
 │       ├──polished/
 │       └──annotated/
-├── results/
+├── analyses/
+│    ├── logs/
+│    └── outputs/
 └── scripts/
