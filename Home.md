@@ -27,20 +27,20 @@ flowchart TD
     TRIM2 --> QC5["QC trimmed reads\nFastQC"]
 
     %% ── GENOME BRANCH ──
-    QC1 --> ASM["Genome assembly\nFlye\n~5h / 16 cores"]
-    QC3 --> POL["Assembly polishing\nPilon or DeepVariant\n~12–13h / 2–4 cores"]
+    QC1 --> ASM["Genome assembly\nFlye"]
+    QC3 --> POL["Assembly polishing\nPilon"]
     ASM --> POL
     POL --> EVAL["Assembly evaluation\nQUAST + BUSCO"]
-    EVAL --> MASK["Repeat masking\nRepeatMasker\n~1.5h / 4 cores"]
-    MASK --> BRAKER["Structural annotation\nBRAKER2\n~3h / 16 cores"]
+    EVAL --> MASK["Repeat masking\nRepeatMasker"]
+    MASK --> BRAKER["Structural annotation\nBRAKER2"]
 
-    BRAKER --> EGGNOG["Functional annotation\neggNOG-mapper\n~2h"]
+    BRAKER --> EGGNOG["Functional annotation\neggNOG-mapper"]
     EGGNOG --> GFF["Annotated Chr3\n.gff + proteins"]
 
     %% ── RNA BRANCH ──
-    QC5 --> MAP["RNA mapping\nHISAT2 or STAR\n~15–20 min / 8–16 cores"]
+    QC5 --> MAP["RNA mapping\nSTARs"]
     GFF -.->|reference .gff| MAP
-    MAP --> COUNT["Read counting\nfeatureCounts\n~12h total"]
+    MAP --> COUNT["Read counting\nfeatureCounts"]
     GFF -.->|reference .gff| COUNT
     COUNT --> DE["Differential expression\nDESeq2 (R)"]
 
