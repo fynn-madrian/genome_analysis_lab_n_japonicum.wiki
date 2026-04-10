@@ -28,7 +28,7 @@ flowchart TD
     ASM --> POL
     POL --> EVAL["Assembly evaluation\nQUAST + BUSCO"]
     EVAL --> MASK["Repeat masking\nRepeatMasker"]
-    MASK --> BRAKER["Structural annotation\nBRAKER3"]
+    MASK --> BRAKER["Structural annotation\nBRAKER"]
 
     BRAKER --> EGGNOG["Functional annotation\neggNOG-mapper"]
     EGGNOG --> GFF["Annotated Chr3\n.gff"]
@@ -59,15 +59,15 @@ flowchart TD
 | FastQC | Quality control | Raw reads (RNA-seq, Illumina, Nanopore) | Quality reports | 20 min | Apr 13 |
 | Trimmomatic | Read trimming | Raw reads (RNA-seq, Illumina) | Trimmed reads | 2h | Apr 13 |
 | FastQC | Quality control (post-trim) | Trimmed reads (RNA-seq, Illumina) | Quality reports | 20 min | Apr 13 |
-| Flye | Genome assembly | Nanopore reads | Draft assembly | 5h | Apr 14 |
-| Pilon | Assembly polishing | Draft assembly + Illumina reads | Polished assembly | 12h | Apr 15 |
-| QUAST + BUSCO | Assembly evaluation | Polished assembly | Assembly quality metrics | 30 min | Apr 15 |
+| Flye | Genome assembly | Nanopore reads | Draft assembly | 5h | Apr 15 |
+| Pilon | Assembly polishing | Draft assembly + Illumina reads | Polished assembly | 12h | Apr 21 |
+| QUAST + BUSCO | Assembly evaluation | Polished assembly | Assembly quality metrics | 30 min | Apr 21 |
 | RepeatMasker | Repeat masking | Polished assembly | Masked assembly | 2h | Apr 16 |
-| BRAKER3 | Structural annotation | Masked assembly + trimmed RNA-seq reads | Gene predictions | 3h | Apr 17 |
-| eggNOG-mapper | Functional annotation | Predicted proteins from BRAKER3 | Annotated gene functions | 2h | Apr 18 |
-| STAR | RNA-seq mapping | Trimmed RNA-seq reads + gene annotation | Aligned reads | ~12h combined with featureCounts | Apr 21 |
-| featureCounts | Read counting | Aligned reads + gene annotation | Read count matrix | (included in STAR estimate above) | Apr 21 |
-| DESeq2 (R) | Differential expression analysis | Read count matrix + sample metadata | DE genes, plots | 30 min | Apr 22 |
+| BRAKER | Structural annotation | Masked assembly + trimmed RNA-seq reads | Gene predictions | 3h | Apr 17 |
+| eggNOG-mapper | Functional annotation | Predicted proteins from BRAKER | Annotated gene functions | 2h | Apr 28 |
+| STAR | RNA-seq mapping | Trimmed RNA-seq reads + gene annotation | Aligned reads | ~12h combined with featureCounts | May 11 |
+| featureCounts | Read counting | Aligned reads + gene annotation | Read count matrix | (included in STAR estimate above) | May 19 |
+| DESeq2 (R) | Differential expression analysis | Read count matrix + sample metadata | DE genes, plots | 30 min | May 19 |
 
 ## Data management plan
 
