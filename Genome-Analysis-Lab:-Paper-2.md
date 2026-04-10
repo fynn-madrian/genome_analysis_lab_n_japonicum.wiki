@@ -1,13 +1,12 @@
-Chromosome-level genomeassembly of Niphotrichum japonicum provides new insights into heat stress responses in mosses
+# Chromosome-level genome assembly of Niphotrichum japonicum provides new insights into heat stress responses in mosses
 
-Goal:
+## Goal:
 assemble and annotate part of the genome (chromosome 3)
 expression analysis in different heat related conditions
 identify duplicates
 
 How was data/tissues gathered
 
-Methods/Tools:
 ## Project Plan – *Niphotrichum japonicum* Chr3
 
 ```mermaid
@@ -73,4 +72,11 @@ flowchart TD
 | featureCounts | Read counting | Aligned reads + gene annotation | Read count matrix | (included in STAR estimate above) | Apr 21 |
 | DESeq2 (R) | Differential expression analysis | Read count matrix + sample metadata | DE genes, plots | 30 min | Apr 22 |
 
-data management plan (folder structure)
+## Data management plan
+
+project/
+├── data/
+│   ├── raw/
+│   └── processed/
+├── results/
+└── scripts/
