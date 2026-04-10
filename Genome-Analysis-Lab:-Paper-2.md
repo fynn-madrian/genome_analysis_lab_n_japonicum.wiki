@@ -22,6 +22,11 @@ flowchart TD
     RNA --> TRIM2["Trimming\nTrimmomatic"]
     TRIM2 --> QC5["QC trimmed reads\nFastQC"]
 
+    %% ── TRINITY BRANCH ──
+    QC5 --> TRIN["RNA assembly\nTrinity"]
+    TRIN --> TRIN_OUT["Assembled transcripts\nunigenes .fasta"]
+    TRIN_OUT -.->|EST evidence| BRAKER
+
     %% ── GENOME BRANCH ──
     QC1 --> ASM["Genome assembly\nFlye"]
     QC3 --> POL["Assembly polishing\nPilon"]
@@ -30,10 +35,6 @@ flowchart TD
     EVAL --> MASK["Repeat masking\nRepeatMasker"]
     MASK --> BRAKER["Structural annotation\nBRAKER"]
 
-    %% ── TRINITY BRANCH ──
-    QC5 --> TRIN["RNA assembly\nTrinity"]
-    TRIN --> TRIN_OUT["Assembled transcripts\nunigenes .fasta"]
-    TRIN_OUT -.->|EST evidence| BRAKER
 
     %% ── ANNOTATION ──
     BRAKER --> EGGNOG["Functional annotation\neggNOG-mapper"]
