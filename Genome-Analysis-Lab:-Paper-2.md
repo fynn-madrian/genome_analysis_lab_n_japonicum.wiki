@@ -80,18 +80,45 @@ flowchart TD
 ## Data management plan
 note: data not stored in home directory due to size limitations
 
+```
 project/
 ├── data/
 │   ├── metadata/
+│   │   └── sample_information.csv
 │   ├── raw/
-│   │   ├──genomics_chr3_data/
-│   │   └──transcriptomic_data/
+│   │   ├── genomics_chr3_data/        # soft links to UPPMAX project folder
+│   │   └── transcriptomic_data/       # soft links to UPPMAX project folder
 │   └── processed/
-│       ├──trimmed/
-│       ├──assembled/
-│       ├──polished/
-│       └──annotated/
+│       ├── trimmed/
+│       ├── assembled/
+│       │   ├── genome/
+│       │   └── transcriptome/
+│       ├── polished/
+│       └── annotated/
 ├── analyses/
-│    ├── logs/
-│    └── outputs/
+│   ├── 01_preprocessing/
+│   │   ├── fastqc_raw/
+│   │   └── fastqc_trimmed/
+│   ├── 02_genome_assembly/
+│   │   └── flye/
+│   ├── 03_polishing/
+│   │   └── pilon/
+│   ├── 04_assembly_evaluation/
+│   │   ├── quast/
+│   │   └── busco/
+│   ├── 05_repeat_masking/
+│   │   └── repeatmasker/
+│   ├── 06_rna_assembly/
+│   │   └── trinity/
+│   ├── 07_annotation/
+│   │   ├── braker/
+│   │   └── eggnog/
+│   ├── 08_rna_mapping/
+│   │   └── star/
+│   ├── 09_read_counting/
+│   │   └── featurecounts/
+│   ├── 10_differential_expression/
+│   │   └── deseq2/
+│   └── logs/
 └── scripts/
+```
