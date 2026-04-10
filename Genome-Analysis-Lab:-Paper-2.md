@@ -4,11 +4,11 @@ The original genomic and transcriptomic data used in this project were generated
 
 The goals of this project are as follows:
 
--De novo assemble part of the genome of N. japonicum from the provided Nanopore raw reads, and polish the assembly using Illumina short reads.
--Evaluate the quality of the assembly using standard metrics (BUSCO, QUAST).
--Perform structural and functional annotation of the assembled genome region.
--Assemble the RNA-seq data using Trinity to improve annotation evidence.
--Map the transcriptomic data to the assembly to identify genes that are differentially expressed in response to heat stress.
+- De novo assemble part of the genome of N. japonicum from the provided Nanopore raw reads, and polish the assembly using Illumina short reads.
+- Evaluate the quality of the assembly using standard metrics (BUSCO, QUAST).
+- Perform structural and functional annotation of the assembled genome region.
+- Assemble the RNA-seq data using Trinity to improve annotation evidence.
+- Map the transcriptomic data to the assembly to identify genes that are differentially expressed in response to heat stress.
 
 ## Project Plan
 
