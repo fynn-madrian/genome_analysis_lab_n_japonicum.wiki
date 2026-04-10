@@ -90,7 +90,10 @@ note: data not stored in home directory due to size limitations
 project/
 ├── data/
 │   ├── metadata/
-│   │   └── sample_information.csv
+│   │   ├── CRA011577.xlsx
+│   │   ├── CRA011558.xlsx
+│   │   ├── CRA011557.xlsx
+│   │   └── CRA011555.xlsx
 │   ├── raw/
 │   │   ├── genomics_chr3_data/        # soft links to UPPMAX project folder
 │   │   └── transcriptomic_data/       # soft links to UPPMAX project folder
