@@ -30,10 +30,16 @@ flowchart TD
     EVAL --> MASK["Repeat masking\nRepeatMasker"]
     MASK --> BRAKER["Structural annotation\nBRAKER"]
 
+    %% ── TRINITY BRANCH ──
+    QC5 --> TRIN["RNA assembly\nTrinity"]
+    TRIN --> TRIN_OUT["Assembled transcripts\nunigenes .fasta"]
+    TRIN_OUT -.->|EST evidence| BRAKER
+
+    %% ── ANNOTATION ──
     BRAKER --> EGGNOG["Functional annotation\neggNOG-mapper"]
     EGGNOG --> GFF["Annotated Chr3\n.gff"]
 
-    %% ── RNA BRANCH ──
+    %% ── RNA MAPPING BRANCH ──
     QC5 --> MAP["RNA mapping\nSTAR"]
     GFF -.->|reference .gff| MAP
     MAP --> COUNT["Read counting\nfeatureCounts"]
@@ -46,8 +52,8 @@ flowchart TD
     classDef eval fill:#BA7517,stroke:#854F0B,color:#fff
     classDef slow fill:#993C1D,stroke:#712B13,color:#fff
 
-    class NP,IL,RNA,GFF data
-    class QC1,QC2,QC3,QC4,QC5,TRIM,TRIM2,MASK,BRAKER,EGGNOG,MAP,COUNT basic
+    class NP,IL,RNA,GFF,TRIN_OUT data
+    class QC1,QC2,QC3,QC4,QC5,TRIM,TRIM2,MASK,BRAKER,EGGNOG,MAP,COUNT,TRIN basic
     class EVAL,DE eval
     class ASM,POL slow
 ```
@@ -71,6 +77,7 @@ flowchart TD
 | DESeq2 (R) | Differential expression analysis | Read count matrix + sample metadata | DE genes, plots | 30 min | May 19 |
 
 ## Data management plan
+`note: data will not be stores in home directory as it is limited.
 
 project/
 ├── data/
