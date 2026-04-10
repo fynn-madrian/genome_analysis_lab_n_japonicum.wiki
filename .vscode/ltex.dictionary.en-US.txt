@@ -2,3 +2,6 @@ japonicum
 Niphotrichum
 illumina
 nanopore
+Nanopore
+Illumina
+novo
