@@ -34,11 +34,13 @@ flowchart TD
     TRIN_OUT -.->|EST evidence| BRAKER
 
     %% ── GENOME BRANCH ──
+
     QC1 --> ASM["Genome assembly\nFlye"]
     QC3 --> BWA["Read alignment\nBWA"]
     ASM --> BWA
     BWA --> BAM["Aligned reads\n.bam"]
     BAM --> POL["Assembly polishing\nPilon"]
+    ASM --> POL
     POL --> EVAL["Assembly evaluation\nQUAST + BUSCO"]
     EVAL --> MASK["Repeat masking\nRepeatMasker"]
     MASK --> BRAKER["Structural annotation\nBRAKER"]
