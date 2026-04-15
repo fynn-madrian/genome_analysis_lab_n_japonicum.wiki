@@ -24,7 +24,6 @@ flowchart TD
     IL --> QC2["Quality control\nFastQC"]
     IL --> TRIM["Trimming\nTrimmomatic"]
     TRIM --> QC3["QC trimmed reads\nFastQC"]
-    Illumina reads + Draft assembly (from Flye) --> BWA --> BAM file --> Pilon --> Polished assembly
     RNA --> QC4["Quality control\nFastQC"]
     RNA --> TRIM2["Trimming\nTrimmomatic"]
     TRIM2 --> QC5["QC trimmed reads\nFastQC"]
@@ -36,8 +35,10 @@ flowchart TD
 
     %% ── GENOME BRANCH ──
     QC1 --> ASM["Genome assembly\nFlye"]
-    QC3 --> POL["Assembly polishing\nPilon"]
-    ASM --> POL
+    QC3 --> BWA["Read alignment\nBWA"]
+    ASM --> BWA
+    BWA --> BAM["Aligned reads\n.bam"]
+    BAM --> POL["Assembly polishing\nPilon"]
     POL --> EVAL["Assembly evaluation\nQUAST + BUSCO"]
     EVAL --> MASK["Repeat masking\nRepeatMasker"]
     MASK --> BRAKER["Structural annotation\nBRAKER"]
@@ -60,7 +61,7 @@ flowchart TD
     classDef eval fill:#BA7517,stroke:#854F0B,color:#fff
     classDef slow fill:#993C1D,stroke:#712B13,color:#fff
 
-    class NP,IL,RNA,GFF,TRIN_OUT data
+    class NP,IL,RNA,GFF,TRIN_OUT,BAM data
     class QC1,QC2,QC3,QC4,QC5,TRIM,TRIM2,MASK,BRAKER,EGGNOG,MAP,COUNT,TRIN basic
     class EVAL,DE eval
     class ASM,POL slow
@@ -74,7 +75,7 @@ flowchart TD
 | Trimmomatic | Read trimming | Raw reads (RNA-seq, Illumina) | Trimmed reads | 2h | Apr 13 |
 | FastQC | Quality control (post-trim) | Trimmed reads (RNA-seq, Illumina) | Quality reports | 20 min | Apr 13 |
 | Flye | Genome assembly | Nanopore reads | Draft assembly | 5h | Apr 15 |
-| BWA | Sequence Mapping | Illumina reads + Draft Assembly| Mapped Illumina Reads | 1h | Apr 15 |
+| BWA | Sequence Mapping | Illumina reads + Draft Assembly| Mapped Illumina Reads | 1h | Apr 17 |
 | Pilon | Assembly polishing | Draft assembly + Mapped Illumina Reads | Polished assembly | 12h | Apr 21 |
 | QUAST + BUSCO | Assembly evaluation | Polished assembly | Assembly quality metrics | 30 min | Apr 21 |
 | Trinity | RNA assembly | Trimmed RNA-seq reads | Assembled transcripts | 6h | Apr 21 |
