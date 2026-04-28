@@ -28,13 +28,7 @@ flowchart TD
     RNA --> TRIM2["Trimming\nTrimmomatic"]
     TRIM2 --> QC5["QC trimmed reads\nFastQC"]
 
-    %% ── TRINITY BRANCH ──
-    QC5 --> TRIN["RNA assembly\nTrinity"]
-    TRIN --> TRIN_OUT["Assembled transcripts\nunigenes .fasta"]
-    TRIN_OUT -.->|EST evidence| BRAKER
-
     %% ── GENOME BRANCH ──
-
     QC1 --> ASM["Genome assembly\nFlye"]
     QC3 --> BWA["Read alignment\nBWA"]
     ASM --> BWA
@@ -45,28 +39,38 @@ flowchart TD
     EVAL --> MASK["Repeat masking\nRepeatMasker"]
     MASK --> BRAKER["Structural annotation\nBRAKER"]
 
+    %% ── RNA MAPPING BRANCH ──
+    QC5 --> HISAT["RNA mapping\nHISAT2"]
+    POL -.->|reference .fasta| HISAT
+    HISAT --> RNABAM["Aligned RNA reads\n.bam"]
+    RNABAM -.->|RNA evidence| BRAKER
 
     %% ── ANNOTATION ──
     BRAKER --> EGGNOG["Functional annotation\neggNOG-mapper"]
     EGGNOG --> GFF["Annotated Chr3\n.gff"]
 
-    %% ── RNA MAPPING BRANCH ──
-    QC5 --> MAP["RNA mapping\nSTAR"]
-    GFF -.->|reference .gff| MAP
-    MAP --> COUNT["Read counting\nfeatureCounts"]
+    %% ── COUNTING & DE ──
+    RNABAM --> COUNT["Read counting\nfeatureCounts"]
     GFF -.->|reference .gff| COUNT
     COUNT --> DE["Differential expression\nDESeq2 (R)"]
+
+    %% ── SYNTENY (EXTRA) ──
+    GFF --> SYN["Synteny analysis\nJCVI / MCscan"]
+    REF["Related moss genome\n(e.g. C. purpureus)\n.fasta + .gff"] --> SYN
+    SYN --> SYNPLOT["Synteny plot\n(protein-based)"]
 
     %% ── STYLING ──
     classDef data fill:#e8e6e0,stroke:#888,color:#2c2c2a
     classDef basic fill:#1D9E75,stroke:#0F6E56,color:#fff
     classDef eval fill:#BA7517,stroke:#854F0B,color:#fff
     classDef slow fill:#993C1D,stroke:#712B13,color:#fff
+    classDef extra fill:#5B4B8A,stroke:#3D3160,color:#fff
 
-    class NP,IL,RNA,GFF,TRIN_OUT,BAM data
-    class QC1,QC2,QC3,QC4,QC5,TRIM,TRIM2,MASK,BRAKER,EGGNOG,MAP,COUNT,TRIN basic
+    class NP,IL,RNA,GFF,BAM,RNABAM,REF,SYNPLOT data
+    class QC1,QC2,QC3,QC4,QC5,TRIM,TRIM2,MASK,BRAKER,EGGNOG,HISAT,COUNT basic
     class EVAL,DE eval
     class ASM,POL slow
+    class SYN extra
 ```
 
 ## Tools used and time estimates
@@ -77,15 +81,15 @@ flowchart TD
 | Trimmomatic | Read trimming | Raw reads (RNA-seq, Illumina) | Trimmed reads | 2h | Apr 13 |
 | FastQC | Quality control (post-trim) | Trimmed reads (RNA-seq, Illumina) | Quality reports | 20 min | Apr 13 |
 | Flye | Genome assembly | Nanopore reads | Draft assembly | 5h | Apr 15 |
-| BWA | Sequence Mapping | Illumina reads + Draft Assembly| Mapped Illumina Reads | 1h | Apr 17 |
-| Pilon | Assembly polishing | Draft assembly + Mapped Illumina Reads | Polished assembly | 12h | Apr 21 |
+| BWA | Sequence mapping | Illumina reads + draft assembly | Mapped Illumina reads | 1h | Apr 17 |
+| Pilon | Assembly polishing | Draft assembly + mapped Illumina reads | Polished assembly | 12h | Apr 21 |
 | QUAST + BUSCO | Assembly evaluation | Polished assembly | Assembly quality metrics | 30 min | Apr 21 |
-| Trinity | RNA assembly | Trimmed RNA-seq reads | Assembled transcripts | 6h | Apr 21 |
 | RepeatMasker | Repeat masking | Polished assembly | Masked assembly | 2h | Apr 24 |
-| BRAKER | Structural annotation | Masked assembly + Trinity transcripts | Gene prdictions | 3h | Apr 28 |
+| HISAT2 | RNA-seq mapping | Trimmed RNA-seq reads + polished assembly | Aligned RNA reads (.bam) | 20 min | Apr 26 |
+| BRAKER | Structural annotation | Masked assembly + HISAT2 RNA BAM | Gene predictions | 3h | Apr 28 |
 | eggNOG-mapper | Functional annotation | Predicted proteins from BRAKER | Annotated gene functions | 2h | Apr 28 |
-| STAR | RNA-seq mapping | Trimmed RNA-seq reads + gene annotation | Aligned reads | 15 min | May 11 |
-| featureCounts | Read counting | Aligned reads + gene annotation | Read count matrix | 12h | May 19 |
+| JCVI (MCscan) | Synteny analysis (extra) | Annotated proteins + GFF + related moss genome | Synteny plot | 1–2h | May 5 |
+| featureCounts | Read counting | Aligned RNA reads + gene annotation | Read count matrix | 12h | May 13 |
 | DESeq2 (R) | Differential expression analysis | Read count matrix + sample metadata | DE genes, plots | 10 min | May 19 |
 
 ## Data management plan
