@@ -145,31 +145,127 @@ project/
 
 # Reads quality control
 1. How is the quality of your data?
+FastQC reports very good quality for Illumina Reads for Chr3. FastQC on Nanopore?
+RNA reads report fails for "Per base sequence content" and "Sequence Duplication Levels"
 2. What can generate the “fails” in FastQC that you observe in your data? Can these
 cause any problems during subsequent analyses?
 # Reads preprocessing
 3. How many reads have been discarded after trimming?
+Input Read Pairs: 20979851 Both Surviving: 20736932 (98.84%) Forward Only Surviving: 148104 (0.71%) Reverse Only Surviving: 88038 (0.42%) Dropped: 6777 (0.03%)
+!ONLY FROM ILLUMINA CHR3
+
+TrimmomaticPE: Started with arguments:
+ /home/fynn/genome_project/data/raw/reads/transcriptomic_data/Control_1_f1.fq.gz /home/fynn/genome_project/data/raw/reads/transcriptomic_data/Control_1_r2.fq.gz /proj/uppmax2026-1-61/nobackup/work/fynn/trimmed_rna/Control_1_f1_paired.fastq.gz /proj/uppmax2026-1-61/nobackup/work/fynn/trimmed_rna/Control_1_f1_unpaired.fastq.gz /proj/uppmax2026-1-61/nobackup/work/fynn/trimmed_rna/Control_1_r2_paired.fastq.gz /proj/uppmax2026-1-61/nobackup/work/fynn/trimmed_rna/Control_1_r2_unpaired.fastq.gz ILLUMINACLIP:/sw/arch/eb/software/Trimmomatic/0.39-Java-17/adapters/TruSeq3-PE-2.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36
+Multiple cores found: Using 2 threads
+Using PrefixPair: 'TACACTCTTTCCCTACACGACGCTCTTCCGATCT' and 'GTGACTGGAGTTCAGACGTGTGCTCTTCCGATCT'
+Using Long Clipping Sequence: 'AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGTA'
+Using Long Clipping Sequence: 'AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC'
+Using Long Clipping Sequence: 'GTGACTGGAGTTCAGACGTGTGCTCTTCCGATCT'
+Using Long Clipping Sequence: 'TACACTCTTTCCCTACACGACGCTCTTCCGATCT'
+ILLUMINACLIP: Using 1 prefix pairs, 4 forward/reverse sequences, 0 forward only sequences, 0 reverse only sequences
+Quality encoding detected as phred33
+Input Read Pairs: 21684383 Both Surviving: 21258244 (98.03%) Forward Only Surviving: 287786 (1.33%) Reverse Only Surviving: 108363 (0.50%) Dropped: 29990 (0.14%)
+TrimmomaticPE: Completed successfully
+TrimmomaticPE: Started with arguments:
+ /home/fynn/genome_project/data/raw/reads/transcriptomic_data/Control_2_f1.fq.gz /home/fynn/genome_project/data/raw/reads/transcriptomic_data/Control_2_r2.fq.gz /proj/uppmax2026-1-61/nobackup/work/fynn/trimmed_rna/Control_2_f1_paired.fastq.gz /proj/uppmax2026-1-61/nobackup/work/fynn/trimmed_rna/Control_2_f1_unpaired.fastq.gz /proj/uppmax2026-1-61/nobackup/work/fynn/trimmed_rna/Control_2_r2_paired.fastq.gz /proj/uppmax2026-1-61/nobackup/work/fynn/trimmed_rna/Control_2_r2_unpaired.fastq.gz ILLUMINACLIP:/sw/arch/eb/software/Trimmomatic/0.39-Java-17/adapters/TruSeq3-PE-2.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36
+Multiple cores found: Using 2 threads
+Using PrefixPair: 'TACACTCTTTCCCTACACGACGCTCTTCCGATCT' and 'GTGACTGGAGTTCAGACGTGTGCTCTTCCGATCT'
+Using Long Clipping Sequence: 'AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGTA'
+Using Long Clipping Sequence: 'AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC'
+Using Long Clipping Sequence: 'GTGACTGGAGTTCAGACGTGTGCTCTTCCGATCT'
+Using Long Clipping Sequence: 'TACACTCTTTCCCTACACGACGCTCTTCCGATCT'
+ILLUMINACLIP: Using 1 prefix pairs, 4 forward/reverse sequences, 0 forward only sequences, 0 reverse only sequences
+Quality encoding detected as phred33
+Input Read Pairs: 21983448 Both Surviving: 21569629 (98.12%) Forward Only Surviving: 267639 (1.22%) Reverse Only Surviving: 116713 (0.53%) Dropped: 29467 (0.13%)
+TrimmomaticPE: Completed successfully
+TrimmomaticPE: Started with arguments:
+ /home/fynn/genome_project/data/raw/reads/transcriptomic_data/Control_3_f1.fq.gz /home/fynn/genome_project/data/raw/reads/transcriptomic_data/Control_3_r2.fq.gz /proj/uppmax2026-1-61/nobackup/work/fynn/trimmed_rna/Control_3_f1_paired.fastq.gz /proj/uppmax2026-1-61/nobackup/work/fynn/trimmed_rna/Control_3_f1_unpaired.fastq.gz /proj/uppmax2026-1-61/nobackup/work/fynn/trimmed_rna/Control_3_r2_paired.fastq.gz /proj/uppmax2026-1-61/nobackup/work/fynn/trimmed_rna/Control_3_r2_unpaired.fastq.gz ILLUMINACLIP:/sw/arch/eb/software/Trimmomatic/0.39-Java-17/adapters/TruSeq3-PE-2.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36
+Multiple cores found: Using 2 threads
+Using PrefixPair: 'TACACTCTTTCCCTACACGACGCTCTTCCGATCT' and 'GTGACTGGAGTTCAGACGTGTGCTCTTCCGATCT'
+Using Long Clipping Sequence: 'AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGTA'
+Using Long Clipping Sequence: 'AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC'
+Using Long Clipping Sequence: 'GTGACTGGAGTTCAGACGTGTGCTCTTCCGATCT'
+Using Long Clipping Sequence: 'TACACTCTTTCCCTACACGACGCTCTTCCGATCT'
+ILLUMINACLIP: Using 1 prefix pairs, 4 forward/reverse sequences, 0 forward only sequences, 0 reverse only sequences
+Quality encoding detected as phred33
+Input Read Pairs: 22921737 Both Surviving: 22440556 (97.90%) Forward Only Surviving: 324856 (1.42%) Reverse Only Surviving: 117747 (0.51%) Dropped: 38578 (0.17%)
+TrimmomaticPE: Completed successfully
+TrimmomaticPE: Started with arguments:
+ /home/fynn/genome_project/data/raw/reads/transcriptomic_data/Heat_treated_42_12h_1_f1.fq.gz /home/fynn/genome_project/data/raw/reads/transcriptomic_data/Heat_treated_42_12h_1_r2.fq.gz /proj/uppmax2026-1-61/nobackup/work/fynn/trimmed_rna/Heat_treated_42_12h_1_f1_paired.fastq.gz /proj/uppmax2026-1-61/nobackup/work/fynn/trimmed_rna/Heat_treated_42_12h_1_f1_unpaired.fastq.gz /proj/uppmax2026-1-61/nobackup/work/fynn/trimmed_rna/Heat_treated_42_12h_1_r2_paired.fastq.gz /proj/uppmax2026-1-61/nobackup/work/fynn/trimmed_rna/Heat_treated_42_12h_1_r2_unpaired.fastq.gz ILLUMINACLIP:/sw/arch/eb/software/Trimmomatic/0.39-Java-17/adapters/TruSeq3-PE-2.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36
+Multiple cores found: Using 2 threads
+Using PrefixPair: 'TACACTCTTTCCCTACACGACGCTCTTCCGATCT' and 'GTGACTGGAGTTCAGACGTGTGCTCTTCCGATCT'
+Using Long Clipping Sequence: 'AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGTA'
+Using Long Clipping Sequence: 'AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC'
+Using Long Clipping Sequence: 'GTGACTGGAGTTCAGACGTGTGCTCTTCCGATCT'
+Using Long Clipping Sequence: 'TACACTCTTTCCCTACACGACGCTCTTCCGATCT'
+ILLUMINACLIP: Using 1 prefix pairs, 4 forward/reverse sequences, 0 forward only sequences, 0 reverse only sequences
+Quality encoding detected as phred33
+Input Read Pairs: 22254075 Both Surviving: 21848543 (98.18%) Forward Only Surviving: 261544 (1.18%) Reverse Only Surviving: 112453 (0.51%) Dropped: 31535 (0.14%)
+TrimmomaticPE: Completed successfully
+TrimmomaticPE: Started with arguments:
+ /home/fynn/genome_project/data/raw/reads/transcriptomic_data/Heat_treated_42_12h_2_f1.fq.gz /home/fynn/genome_project/data/raw/reads/transcriptomic_data/Heat_treated_42_12h_2_r2.fq.gz /proj/uppmax2026-1-61/nobackup/work/fynn/trimmed_rna/Heat_treated_42_12h_2_f1_paired.fastq.gz /proj/uppmax2026-1-61/nobackup/work/fynn/trimmed_rna/Heat_treated_42_12h_2_f1_unpaired.fastq.gz /proj/uppmax2026-1-61/nobackup/work/fynn/trimmed_rna/Heat_treated_42_12h_2_r2_paired.fastq.gz /proj/uppmax2026-1-61/nobackup/work/fynn/trimmed_rna/Heat_treated_42_12h_2_r2_unpaired.fastq.gz ILLUMINACLIP:/sw/arch/eb/software/Trimmomatic/0.39-Java-17/adapters/TruSeq3-PE-2.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36
+Multiple cores found: Using 2 threads
+Using PrefixPair: 'TACACTCTTTCCCTACACGACGCTCTTCCGATCT' and 'GTGACTGGAGTTCAGACGTGTGCTCTTCCGATCT'
+Using Long Clipping Sequence: 'AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGTA'
+Using Long Clipping Sequence: 'AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC'
+Using Long Clipping Sequence: 'GTGACTGGAGTTCAGACGTGTGCTCTTCCGATCT'
+Using Long Clipping Sequence: 'TACACTCTTTCCCTACACGACGCTCTTCCGATCT'
+ILLUMINACLIP: Using 1 prefix pairs, 4 forward/reverse sequences, 0 forward only sequences, 0 reverse only sequences
+Quality encoding detected as phred33
+Input Read Pairs: 21629229 Both Surviving: 21198361 (98.01%) Forward Only Surviving: 281039 (1.30%) Reverse Only Surviving: 115555 (0.53%) Dropped: 34274 (0.16%)
+TrimmomaticPE: Completed successfully
+TrimmomaticPE: Started with arguments:
+ /home/fynn/genome_project/data/raw/reads/transcriptomic_data/Heat_treated_42_12h_3_f1.fq.gz /home/fynn/genome_project/data/raw/reads/transcriptomic_data/Heat_treated_42_12h_3_r2.fq.gz /proj/uppmax2026-1-61/nobackup/work/fynn/trimmed_rna/Heat_treated_42_12h_3_f1_paired.fastq.gz /proj/uppmax2026-1-61/nobackup/work/fynn/trimmed_rna/Heat_treated_42_12h_3_f1_unpaired.fastq.gz /proj/uppmax2026-1-61/nobackup/work/fynn/trimmed_rna/Heat_treated_42_12h_3_r2_paired.fastq.gz /proj/uppmax2026-1-61/nobackup/work/fynn/trimmed_rna/Heat_treated_42_12h_3_r2_unpaired.fastq.gz ILLUMINACLIP:/sw/arch/eb/software/Trimmomatic/0.39-Java-17/adapters/TruSeq3-PE-2.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36
+Multiple cores found: Using 2 threads
+Using PrefixPair: 'TACACTCTTTCCCTACACGACGCTCTTCCGATCT' and 'GTGACTGGAGTTCAGACGTGTGCTCTTCCGATCT'
+Using Long Clipping Sequence: 'AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGTA'
+Using Long Clipping Sequence: 'AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC'
+Using Long Clipping Sequence: 'GTGACTGGAGTTCAGACGTGTGCTCTTCCGATCT'
+Using Long Clipping Sequence: 'TACACTCTTTCCCTACACGACGCTCTTCCGATCT'
+ILLUMINACLIP: Using 1 prefix pairs, 4 forward/reverse sequences, 0 forward only sequences, 0 reverse only sequences
+Quality encoding detected as phred33
+Input Read Pairs: 22229513 Both Surviving: 21840256 (98.25%) Forward Only Surviving: 246136 (1.11%) Reverse Only Surviving: 115187 (0.52%) Dropped: 27934 (0.13%)
+TrimmomaticPE: Completed successfully
+
+
+
 4. How can this affect your future analyses and results?
+Might have removed too much/not enough
 5. How is the quality of your data after trimming?
+Still very good
 6. What quality threshold did you choose for the leading/trailing/slidingwindow
 parameters, and why?
+LEADING:3 \
+  TRAILING:3 \
+  SLIDINGWINDOW:4:15 \
+  MINLEN:36
+  Standard Parameters
 # Genome and Metagenome Assembly
 7. What information can you get from the plots and reports given by the assembler (if
 you get any)?
+Flye provided metrics and logs for multiple steps:
+
 8. What intermediate steps generate informative output about the assembly?
+assembly, consensus, repeat, contigs, and polishing
 9. How many contigs do you expect? How many do you obtain?
+
 10. Do you expect the same result between different assemblers, for the same data? If
 you tried different assemblers, what differences do you see in the result, and why do you
 think that is?
 11. What are the k-mers? What are the problems and benefits of choosing a small or a
 large k-mer?
+small substrings used to assemble the genome, pros/cons:
 12. Some assemblers can include a read-correction step before doing the assembly.
 What is this step doing?
 # Assembly evaluation
 13. How does your assembly compare with the reference assembly? What could have
 caused the differences?
+Did not compare to public reference? #TODO
+
+
 14. Do you think your assembly is better/worse than the public one?
 Annotation
+
 15. What types of features are detected by the software? Would you trust the prediction
 of some features over others and why?
 16. How can you evaluate the quality of the obtained functional annotation?
@@ -179,12 +275,17 @@ same number of features as the authors? How do they differ?
 would you tackle that problem?
 # Mapping
 19. What percentage of your reads map back to your contigs? Why do you think that is?
+7.96% overall alignment rate (which is what we expect with just chr3, 1/13th)
+
 20. What do you interpret from your read coverage differences across the genome?
+different expression accross chr3
 21. Do you see big differences between replicates?
+-> TODO, deseq2
 # Read counting
 22. What is the distribution of the counts per gene (plot a histogram of read counts per
 gene)? Are most genes expressed? How many counts would indicate that a gene is
 expressed?
+TODO
 # Expression analyses
 23. If your expression results differ from those in the published article, why could it be?
 24. How do the different samples and replicates cluster together?
