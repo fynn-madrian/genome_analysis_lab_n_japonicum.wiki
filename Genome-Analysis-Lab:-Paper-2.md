@@ -33,9 +33,9 @@ flowchart TD
     QC3 --> BWA["Read alignment\nBWA"]
     ASM --> BWA
     BWA --> BAM["Aligned reads\n.bam"]
+    MASK --> BRAKER["Structural annotation\nBRAKER"]
     BAM --> POL["Assembly polishing\nPilon"]
     ASM --> POL
-    MASK --> BRAKER["Structural annotation\nBRAKER"]
     POL --> EVAL["Assembly evaluation\nQUAST + BUSCO"]
     EVAL --> MASK["Repeat masking\nRepeatMasker"]
 
