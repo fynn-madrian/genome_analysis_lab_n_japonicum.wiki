@@ -1,5 +1,5 @@
 # Workflow
-The exact details and code are linked in the respective sections. This section mainly covers the workflow, important parameters and discusses results. The steps are in chronological order.
+The exact details and code are linked in the respective sections. This section mainly covers the workflow, important parameters and discusses results. The steps are listed in the order they were performed.
 
 ## Quality Control
 [Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/quality_assesment.sh)
@@ -111,7 +111,3 @@ almost all the genes in n. japonicum map to XX Chromosome on C XX
 this suggests that this is the equivalent of chr 3 here
 only one small outlier, might be ERROR
 
-
-
-## Results
-TODO: plots, discussion and comparison
