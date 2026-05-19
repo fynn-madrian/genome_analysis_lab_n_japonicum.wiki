@@ -3,7 +3,7 @@
 # Reads quality control
 1. How is the quality of your data?
 FastQC reports very good quality for Illumina Reads for Chr3 and RNA-reads.
-[Quality](assets/image.png)
+![Quality](assets/image.png)
 2. What can generate the “fails” in FastQC that you observe in your data? Can these
 cause any problems during subsequent analyses?
 # Reads preprocessing
