@@ -3,49 +3,54 @@ The exact details and code are linked in the respective sections. This section m
 
 ## Quality Control
 [Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/quality_assesment.sh)
-To assess initial data quality, fastQC was run on all the illumina reads. The reads for Chr03 show very good quality, and the RNA-reads show up as "fails" in the summary
+Before starting with the analysis it is important to get an understanding of the data. To assess initial data quality, fastQC was run on all the illumina reads, including the RNA-reads. The reads for Chr03 show very good quality, passing almost all the presented categories. For the RNA-reads, the overall quality of the reads seems to also be very good, however these two categories show up as fails in the overview:
 
 IMAGES
 
 ## Trimmomatic
 [Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/trim_illumina.sh)
-The reads were then trimmed using trimmomatic with default parameters. Rerunning the quality control after trimmming shows a slight improvement, but since the quality was already pretty good, nothing major has changed. Checking the output logs also shows that only a small amounts were trimmed of the data.
+Raw sequencing reads contain adapter contamination from library preparation and stretches of low-quality bases which could cause issues further into the analyis. To prevent this, these contaminations need to be trimmed before continuing. To do so, trimmomatic was used with default parameters. Rerunning the quality control after trimmming shows a slight improvement to the sequence quality, but since the quality was already pretty good, nothing major has changed. Checking the output logs also shows that only a small amount was trimmed off the data.
+
 ## Genome assembly
 [Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/flye_assembly.sh)
-The flye assembler was used to assemble the genome from NanoPore long reads for chromosome 3. The genome size specified for the function call was estimated as 1/13 of the full genome size (assuming roughly equal size for each of the 13 chromosomes).
+The goal of genome assembly is to reconstruct the original chromosome sequence from the sequencing reads, which on their own are just short fragments without context. The flye assembler was used to assemble the genome from NanoPore long reads for chromosome 3, since long reads are better suited for resolving repetitive regions and producing contiguous assemblies than short reads alone. The genome size specified for the function call was estimated as 1/13 of the full genome size (assuming roughly equal size for each of the 13 chromosomes)
 
 ## Assembly polishing
-[Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/polish_assembly.sh)
-To polish the genome assembly produced by flye, pilon was used in conjunction with the trimmed illumina short reads as they offer higher accuracy. Before running pilon, the reads need to be mapped. [Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/sequence_mapping.sh)
-
+[Assembly Polishing](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/polish_assembly.sh)
+[Sequence Mapping](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/sequence_mapping.sh)
+The assembled genome can be improved by using short reads which offer a higher base accuracy than long reads. First, the sequences are aligned to the assembly to find the corresponding location within the assembly. Then, pilon is used to improve the existing assembly with this additional information. This significantly improves the assembly quality.
 
 ## Assembly evaluation
 [Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/evaluate_assembly.sh)
-To evaluate the quality of the polished assembly, both BUSCO and Quast were used.
+To evaluate the quality of the polished assembly, both BUSCO and Quast were used. Quast reports general assembly statistics such as contig counts and N50, while BUSCO checks for the presence of conserved single-copy genes expected to be in the genome.
 
-Assembly                    pilon
-# contigs (>= 0 bp)         56
-# contigs (>= 1000 bp)      55
-# contigs (>= 5000 bp)      49
-# contigs (>= 10000 bp)     47
-# contigs (>= 25000 bp)     34
-# contigs (>= 50000 bp)     23
-
-# contigs                   56
-GC (%)                      41.83
-L50                         4
-L90                         14
-
+| Metric | Value |
+|---|---|
+| # contigs (≥ 0 bp) | 56 |
+| # contigs (≥ 1000 bp) | 55 |
+| # contigs (≥ 5000 bp) | 49 |
+| # contigs (≥ 10000 bp) | 47 |
+| # contigs (≥ 25000 bp) | 34 |
+| # contigs (≥ 50000 bp) | 23 |
+| # contigs | 56 |
+| GC (%) | 41.83 |
+| N50 | 1084944 |
+| N90 | 176064 |
+| L50 | 4 |
+| L90 | 14 |
 
 Busco checks the assembly for genes that are supposed to be present based on related sequences. This evaluation shows that around 93.8% of the genes were not found. The issue is that for the analysis we are doing, this evaluation is not really all that useful since we only assemble Chr03, which will only contain a small subsection of the genes the tool is looking for.
 
-C:6.2%[S:5.4%,D:0.8%],F:0.0%,M:93.8%,n:129,E:12.5%
-8	Complete BUSCOs (C)	(of which 1 contain internal stop codons)
-7	Complete and single-copy BUSCOs (S)
-1	Complete and duplicated BUSCOs (D)
-0	Fragmented BUSCOs (F)
-121	Missing BUSCOs (M)
-129	Total BUSCO groups searched
+**BUSCO summary:** C:6.2% [S:5.4%, D:0.8%], F:0.0%, M:93.8%, n:129, E:12.5%
+
+| Category | Count |
+|---|---|
+| Complete BUSCOs (C) | 8 (1 with internal stop codons) |
+| Complete and single-copy (S) | 7 |
+| Complete and duplicated (D) | 1 |
+| Fragmented (F) | 0 |
+| Missing (M) | 121 |
+| Total BUSCO groups searched | 129 |
 
 ## RNA-seq mapping
 [Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/rna_mapping.sh)
@@ -76,6 +81,7 @@ Important genes:
 Comparing this to the findings of the original paper:
 
 ## Extra: Synteny analysis
+[Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/jcvi.txt)
 JCVI was used to compare the chr3 to the genome of another related species (C. XX). After converting the fasta files to the appropriate format, we can do an initial plot:
 making some stylization adjustments and choosing a better suited plot shows:
 
