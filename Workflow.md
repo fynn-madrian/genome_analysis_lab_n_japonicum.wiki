@@ -131,8 +131,10 @@ genes meeting both criteria. In total, 174 genes were significantly
 up-regulated and 207 down-regulated under heat stress. Among the most
 strongly induced genes are HSP70 and HSP60, two genes from the Heat-Shock-Protein Family.
 (Some More Information on Relevant Genes)
-(Table of top genes, Link to file)
+(Table of top genes)
 
+[Upregulated Genes](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/DESeq/DEGs_up_annotated.tsv)
+[Downregulated Genes](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/DESeq/DEGs_down_annotated.tsv)
 
 
 ## Extra: Synteny analysis
