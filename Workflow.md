@@ -161,3 +161,48 @@ HSP60 among the most strongly induced.
 
 Zhou X, Peng T, Zeng Y, Cai Y, Zuo Q, Zhang L, Dong S and Liu Y (2023) Chromosome-level genome assembly of Niphotrichum japonicum provides new insights into heat stress responses in mosses. Front. Plant Sci. 14:1271357. doi: 10.3389/fpls.2023.1271357
 
+Andrews, S. (2010). FastQC: a quality control tool for high throughput
+sequence data. https://www.bioinformatics.babraham.ac.uk/projects/fastqc/
+
+Anthony M. Bolger, Marc Lohse, Bjoern Usadel, Trimmomatic: a flexible trimmer for Illumina sequence data, Bioinformatics, Volume 30, Issue 15, August 2014, Pages 2114–2120, https://doi.org/10.1093/bioinformatics/btu170
+
+Kolmogorov, M., Yuan, J., Lin, Y. et al. Assembly of long, error-prone reads using repeat graphs. Nat Biotechnol 37, 540–546 (2019). https://doi.org/10.1038/s41587-019-0072-8
+
+Li, H. (2013). Aligning sequence reads, clone sequences and assembly contigs
+with BWA-MEM. *arXiv*. https://arxiv.org/abs/1303.3997
+
+Walker BJ, Abeel T, Shea T, Priest M, Abouelliel A, et al. (2014) Pilon: An Integrated Tool for Comprehensive Microbial Variant Detection and Genome Assembly Improvement. PLOS ONE 9(11): e112963. https://doi.org/10.1371/journal.pone.0112963
+
+Alexey Gurevich, Vladislav Saveliev, Nikolay Vyahhi, Glenn Tesler, QUAST: quality assessment tool for genome assemblies, Bioinformatics, Volume 29, Issue 8, April 2013, Pages 1072–1075, https://doi.org/10.1093/bioinformatics/btt086
+
+Felipe A. Simão, Robert M. Waterhouse, Panagiotis Ioannidis, Evgenia V. Kriventseva, Evgeny M. Zdobnov, BUSCO: assessing genome assembly and annotation completeness with single-copy orthologs, Bioinformatics, Volume 31, Issue 19, October 2015, Pages 3210–3212, https://doi.org/10.1093/bioinformatics/btv351
+
+Smit, AFA, Hubley, R & Green, P. RepeatMasker Open-4.0.
+2013-2015 <http://www.repeatmasker.org>.
+
+Kim, D., Paggi, J.M., Park, C. et al. Graph-based genome alignment and genotyping with HISAT2 and HISAT-genotype. Nat Biotechnol 37, 907–915 (2019). https://doi.org/10.1038/s41587-019-0201-4
+
+Stanke, M., Diekhans, M., Baertsch, R. and Haussler, D. (2008). Using native and syntenically mapped cDNA alignments to improve de novo gene finding. Bioinformatics, doi: 10.1093/bioinformatics/btn013.
+
+Stanke. M., Schöffmann, O., Morgenstern, B. and Waack, S. (2006). Gene prediction in eukaryotes with a generalized hidden Markov model that uses hints from external sources. BMC Bioinformatics 7, 62.
+
+Gabriel, L., Bruna, T., Hoff, K. J., Borodovsky, M., Stanke, M. (2021) TSEBRA: transcript selector for BRAKER. BMC Bioinformatics 22, 1-12.
+
+eggNOG-mapper v2: functional annotation, orthology assignments, and domain
+prediction at the metagenomic scale. Carlos P. Cantalapiedra,
+Ana Hernandez-Plaza, Ivica Letunic, Peer Bork, Jaime Huerta-Cepas. 2021.
+Molecular Biology and Evolution, msab293, https://doi.org/10.1093/molbev/msab293
+
+eggNOG 5.0: a hierarchical, functionally and phylogenetically annotated
+orthology resource based on 5090 organisms and 2502 viruses. Jaime
+Huerta-Cepas, Damian Szklarczyk, Davide Heller, Ana Hernández-Plaza, Sofia
+K Forslund, Helen Cook, Daniel R Mende, Ivica Letunic, Thomas Rattei, Lars
+J Jensen, Christian von Mering, Peer Bork Nucleic Acids Res. 2019 Jan 8;
+47(Database issue): D309–D314. doi: 10.1093/nar/gky1085
+
+Tang et al. (2024) JCVI: A Versatile Toolkit for Comparative Genomics Analysis
+
+Liao Y, Smyth GK, Shi W. featureCounts: an efficient general purpose program for assigning sequence reads to genomic features. Bioinformatics. 2014 Apr 1;30(7):923-30. doi: 10.1093/bioinformatics/btt656. Epub 2013 Nov 13. PMID: 24227677.
+
+Love, M.I., Huber, W., Anders, S. Moderated estimation of fold change and dispersion for RNA-seq data
+  with DESeq2 Genome Biology 15(12):550 (2014)
