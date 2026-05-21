@@ -17,7 +17,7 @@ Looking into it further, these seem to be expected artifacts for RNA reads as th
 
 ## Trimmomatic
 [Link to Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/trim_illumina.sh)<br>
-Raw sequencing reads contain adapter contamination from library preparation and stretches of low-quality bases which could cause issues further into the analyis. To prevent this, these contaminations need to be trimmed before continuing. To do so, Trimmomatic was used with the same parameters specified in the provided documentation. Rerunning the quality control after trimmming shows a slight improvement to the sequence quality, but since the quality was already pretty good, nothing major has changed. Checking the output logs also shows that only a small amount was trimmed off the data.
+Raw sequencing reads contain adapter contamination from library preparation and stretches of low-quality bases which could cause issues further into the analysis. To prevent this, these contaminations need to be trimmed before continuing. To do so, Trimmomatic was used with the same parameters specified in the provided documentation. Rerunning the quality control after trimmming shows a slight improvement to the sequence quality, but since the quality was already pretty good, nothing major has changed. Checking the output logs also shows that only a small amount was trimmed off the data.
 
 Input Read Pairs: 20979851 Both Surviving: 20736932 (98.84%) Forward Only Surviving: 148104 (0.71%) Reverse Only Surviving: 88038 (0.42%) Dropped: 6777 (0.03%)
 
@@ -120,7 +120,7 @@ A Principal Component Analysis (PCA) was performed on the variance-stabilised co
 ![PCA](assets/PCA.png)
 
 !TODO
-PC1 (68% variance) cleanly separates Heat from Control. One Control sits apart from the other two on PC2 (19% variance), but since this within-group spread is orthogonal to the treatment axis.
+PC1 (68% variance) cleanly separates Heat from Control. One Control sits apart from the other two on PC2 (19% variance), but since this within-group spread is orthogonal to the treatment axis it does not affect the analysis.
 
 ![Volcano Plot](assets/volcano.png)
 
