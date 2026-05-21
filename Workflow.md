@@ -112,8 +112,14 @@ Statistical tools can be used to identify differently expressed genes from the c
 The DESeq2 package in R was used to perform this analysis on the samples collected under different heat conditions. The determined genes show potential candidates for the increased heat resistance in N. Japonicum.
 
 Plotting shows:
+![PCA](assets/PCA.png)
+
+![Volcano Plot](assets/volcano.png)
+
+
 
 Important genes:
+174 Up, 207 down
 
 Comparing this to the findings of the original paper:
 
