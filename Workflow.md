@@ -114,13 +114,9 @@ The DESeq2 package in R was used to perform this analysis on the samples collect
 The genes we are interested in need both a low p-value (< 0.05) and a sufficiently large effect size
 (|log2FC| > 1), which means that it both very differently expressed between the samples and that this difference is statistically significant.
 
-A Principal Component Analysis (PCA) was performed on the variance-stabilised counts as an additional check before running DESeq2. The goal is to confirm that replicates of the same condition cluster together, meaning the treatment is the dominant source of variation in the data.
+A Principal Component Analysis (PCA) was performed on the variance-stabilised counts as an additional check before running DESeq2. The goal is to confirm that replicates of the same condition cluster together, meaning the treatment is the dominant source of variation in the data. PC1 (68% variance) cleanly separates Heat from Control. One Control sits apart from the other two on PC2 (19% variance), but since this within-group spread is orthogonal to the treatment axis it does not affect the analysis.
 
 ![PCA](assets/PCA.png)
-
-PC1 (68% variance) cleanly separates Heat from Control. One Control sits apart from the other two on PC2 (19% variance), but since this within-group spread is orthogonal to the treatment axis it does not affect the analysis.
-
-![Volcano Plot](assets/volcano.png)
 
 The volcano plot summarises the full differential expression result, with each
 point representing one gene. The x-axis shows log2 fold change (positive =
@@ -134,8 +130,9 @@ strongly induced genes are HSP70 and HSP60, two genes from the Heat-Shock-Protei
 (Some More Information on Relevant Genes)
 (Table of top genes)
 
-[Upregulated Genes](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/DESeq/DEGs_up_annotated.tsv)<br>
-[Downregulated Genes](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/DESeq/DEGs_down_annotated.tsv)<br>
+![Volcano Plot](assets/volcano.png)
+
+[Upregulated Genes](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/DESeq/DEGs_up_annotated.tsv) | [Downregulated Genes](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/DESeq/DEGs_down_annotated.tsv)
 
 
 ## Conclusion
