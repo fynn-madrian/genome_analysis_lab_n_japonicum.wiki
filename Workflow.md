@@ -152,4 +152,9 @@ only one small outlier, might be ERROR
 
 ## Conclusion
 
+A polished 13.2 Mb assembly of *N. japonicum* chromosome 3 was produced and
+annotated, yielding 2,422 predicted genes. Differential expression analysis
+identified 381 DEGs (174 up, 207 down) under heat stress, with HSP70 and
+HSP60 among the most strongly induced.
+
 ## References
