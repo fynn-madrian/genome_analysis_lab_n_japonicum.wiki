@@ -100,7 +100,7 @@ RepeatMasker requires a library to compare against. Using the built-in tool to f
 [Link to Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/structural_annotation.sh)<br>
 Structural annotation identifies where genes are located in the assembly and defines their exon-intron structure, turning the raw sequence into something usable for further analysis. BRAKER3 was used for structural annotation, with softmasking specified and the HISAT2 RNA-seq alignments supplied as additional evidence. The masking tells BRAKER to avoid predicting genes in repetitive regions, and the RNA evidence anchors predictions to regions that are actually expressed.
 
-The output shows that 2422 genes were found in the assembly of chromosome 3. The original paper reports 26,898 genes in the full genome (would expect around 2000 genes per chr, so this checks out)
+The output shows that 2,422 genes were found in the assembly of chromosome 3. The original paper reports 26,898 genes in the full genome (would expect around 2,000 genes per chr, so this checks out)
 
 ## Functional annotation
 [Link to Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/functional_annotation.sh)<br>
@@ -115,7 +115,7 @@ In order to run differential expression analysis, the transcriptomic data is fir
 ## Differential expression analysis
 [Link to Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/deseq.r)<br>
 Statistical tools can be used to identify differently expressed genes from the counted features.
-The DESeq2 package in R was used to perform this analysis on the samples collected under different heat conditions. The determined genes show potential candidates for the increased heat resistance in *N. Japonicum*. Running the analysis yields the magnitude of the expression difference between conditions and a p-value testing whether that change is statistically significant.
+The DESeq2 package in R was used to perform this analysis on the samples collected under different heat conditions. The determined genes show potential candidates for the increased heat resistance in *N. japonicum*. Running the analysis yields the magnitude of the expression difference between conditions and a p-value testing whether that change is statistically significant.
 The genes we are interested in need both a low p-value (< 0.05) and a sufficiently large effect size
 (|log2FC| > 1), which means that it both very differently expressed between the samples and that this difference is statistically significant.
 
