@@ -7,3 +7,4 @@
 {"rule":"PHRASE_REPETITION","sentence":"^\\QAssembly polishing\nAssembly Polishing #TODO Genome Size:13239993\\E$"}
 {"rule":"CD_NN","sentence":"^\\QAssembly size 13,239,993 bp\nSNPs corrected 79,993\nSmall insertions 42,001 (46,566 bp)\nSmall deletions 18,374 (22,168 bp)\nTotal correction events 140,368\nTotal bases changed 148,727\nFraction of assembly changed 1.12%\nBases confirmed unchanged 12,180,346 (92.0%)\\E$"}
 {"rule":"UPPERCASE_SENTENCE_START","sentence":"^\\Qeggnog-mapper was used for functional annotation, given the database and the annotated proteins from BRAKER.\\E$"}
+{"rule":"UPPERCASE_SENTENCE_START","sentence":"^\\Qdoi: 10.3389/fpls.2023.1271357\\E$"}
