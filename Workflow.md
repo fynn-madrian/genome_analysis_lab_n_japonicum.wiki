@@ -17,9 +17,9 @@ Looking into it further, these seem to be expected artifacts for RNA reads as th
 ## Trimmomatic[Link to Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/trim_illumina.sh)<br>
 Raw sequencing reads contain adapter contamination from library preparation and stretches of low-quality bases which could cause issues further into the analysis. To prevent this, these contaminations need to be trimmed before continuing. To do so, Trimmomatic was used with the same parameters specified in the provided documentation. Rerunning the quality control after trimmming shows a slight improvement to the sequence quality, but since the quality was already pretty good, nothing major has changed. Checking the output logs also shows that only a small amount was trimmed off the data.
 
-Input Read Pairs: 20979851 Both Surviving: 20736932 (98.84%) Forward Only Surviving: 148104 (0.71%) Reverse Only Surviving: 88038 (0.42%) Dropped: 6777 (0.03%)
+Input Read Pairs: 20,979,851 Both Surviving: 20,736,932 (98.84%) Forward Only Surviving: 148.104 (0.71%) Reverse Only Surviving: 88038 (0.42%) Dropped: 6777 (0.03%)
 
-On RNA: dropped between 28000 and 38000 (0.13% and 0.17%)
+On RNA: dropped between 28,000 and 38,000 (0.13% and 0.17%)
 Overall, very few reads were trimmed, which aligns with the already very good quality of the data
 
 
