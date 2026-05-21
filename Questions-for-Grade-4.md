@@ -75,7 +75,7 @@ same number of features as the authors? How do they differ?
 
 18. How many genes are annotated as ‘hypothetical protein’? Why is that so? How
 would you tackle that problem?
-
+1649
 # Mapping
 19. What percentage of your reads map back to your contigs? Why do you think that is?
 7.96% overall alignment rate (which is what we expect with just chr3, 1/13th)

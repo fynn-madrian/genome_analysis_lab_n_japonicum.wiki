@@ -3,22 +3,49 @@ The exact details and code are linked in the respective sections. This section m
 
 ## Quality Control
 [Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/quality_assesment.sh)
-Before starting with the analysis it is important to get an understanding of the data. To assess initial data quality, fastQC was run on all the illumina reads, including the RNA-reads. The reads for Chr03 show very good quality, passing almost all the presented categories. For the RNA-reads, the overall quality of the reads seems to also be very good, however these two categories show up as fails in the overview:
+Before starting with the analysis it is important to get an understanding of the data. To assess initial data quality, fastQC was run on all the illumina reads, including the RNA-reads. The reads for Chr03 show very good quality, passing almost all the presented categories.
+![Example Quality DNA](assets/image_qc_dna.png)
 
-IMAGES
+For the RNA-reads, the overall quality of the reads seems to also be very good, however these two categories show up as fails in the overview:
+Per base sequence content and Sequence Duplication Levels.
+Looking into it further, these seem to be expected artifacts for RNA reads as there is a bias early in the sequence
+![Example Quality RNA](assets/image_qc_rna.png)
+
 
 ## Trimmomatic
 [Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/trim_illumina.sh)
 Raw sequencing reads contain adapter contamination from library preparation and stretches of low-quality bases which could cause issues further into the analyis. To prevent this, these contaminations need to be trimmed before continuing. To do so, trimmomatic was used with default parameters. Rerunning the quality control after trimmming shows a slight improvement to the sequence quality, but since the quality was already pretty good, nothing major has changed. Checking the output logs also shows that only a small amount was trimmed off the data.
+
+Input Read Pairs: 20979851 Both Surviving: 20736932 (98.84%) Forward Only Surviving: 148104 (0.71%) Reverse Only Surviving: 88038 (0.42%) Dropped: 6777 (0.03%)
+
+On RNA: dropped between 28000 and 38000 (0.13% and 0.17%)
+Overall, very few reads were trimmed, which aligns with the already very good quality of the data
+
 
 ## Genome assembly
 [Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/flye_assembly.sh)
 The goal of genome assembly is to reconstruct the original chromosome sequence from the sequencing reads, which on their own are just short fragments without context. The flye assembler was used to assemble the genome from NanoPore long reads for chromosome 3, since long reads are better suited for resolving repetitive regions and producing contiguous assemblies than short reads alone. The genome size specified for the function call was estimated as 1/13 of the full genome size (assuming roughly equal size for each of the 13 chromosomes)
 
 ## Assembly polishing
-[Assembly Polishing](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/polish_assembly.sh)
 [Sequence Mapping](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/sequence_mapping.sh)
-The assembled genome can be improved by using short reads which offer a higher base accuracy than long reads. First, the sequences are aligned to the assembly to find the corresponding location within the assembly. Then, pilon is used to improve the existing assembly with this additional information. This significantly improves the assembly quality.
+The Flye assembly was built from Nanopore long reads, which give good overall structure but lower per-base accuracy. Illumina short reads are the opposite — high base accuracy, limited ability to span repeats. Polishing combines the two by using the short reads to correct sequence errors in the long-read assembly without disturbing its structure. First, the sequences are aligned to the assembly to find the corresponding location within the assembly using BWA. Then, Pilon scans the assembly base by base and corrects positions where the short reads consistently support a different sequence, fixing SNPs and small indels in the process.
+
+[Assembly Polishing](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/polish_assembly.sh)
+Across the 13,239,993 bp assembly, Pilon confirmed 92.0% of bases as unchanged and applied 140,368 correction events: 79,993 SNPs, 42,001 small insertions totaling 46,566 bp, and 18,374 small deletions totaling 22,168 bp. In total, around 148,727 bases (~1.12% of the assembly) were modified.
+
+310 depth?
+| Metric | Value |
+|---|---|
+| Assembly size | 13,239,993 bp |
+| SNPs corrected | 79,993 |
+| Small insertions | 42,001 (46,566 bp) |
+| Small deletions | 18,374 (22,168 bp) |
+| Total correction events | 140,368 |
+| Total bases changed | 148,727 |
+| Fraction of assembly changed | 1.12% |
+| Bases confirmed unchanged | 12,180,346 (92.0%) |
+
+These corrections improve the quality of the assembly and will lead to better results from the structural annotation.
 
 ## Assembly evaluation
 [Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/evaluate_assembly.sh)
@@ -54,25 +81,35 @@ Busco checks the assembly for genes that are supposed to be present based on rel
 
 ## RNA-seq mapping
 [Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/rna_mapping.sh)
-To provide further evidence to braker in the next step, RNA was mapped to the genome.
+BRAKER predicts gene structures more accurately when provided with evidence of
+which genome regions are actually transcribed. The RNA-seq reads were mapped to
+the polished assembly with HISAT2 to provide BRAKER with transcript-level evidence. The result is a bam file showing where the RNA reads map on the assembled genome.
 
 ## Repeat masking
 [Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/repeatmasker.sh)
-Repeat Masking was used to mask out repeating sections of the genome to make annotation easier. Bryphita was specified and masking was set to soft. DFam library acquired and loaded
+Repeat Masking was used to mask out repeating sections of the genome to make annotation easier. Bryophyta was specified and masking was set to soft.
+Repeatmasker requires a library to compare against. Using the built-in tool to find a fitting reference, Bryophyta was specified to check against. The corresponding partition of the DFam library was manually added. However, 0 lineage-specific families, so only general repeats masked, nothing very specific
 
 ## Structural annotation
 [Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/structural_annotation.sh)
-BRaker3 was used for structural annotation, making sure to specify softmasking and supplying the mapped RNA information as further evidence.
+Structural annotation identifies where genes are located in the assembly and defines their exon-intron structure, turning the raw sequence into something usable for further analysis. BRAKER3 was used for structural annotation, with softmasking specified and the HISAT2 RNA-seq alignments supplied as additional evidence. The masking tells BRAKER to avoid predicting genes in repetitive regions, and the RNA evidence anchors predictions to regions that are actually expressed.
+
+The output shows that 2422 genes were found in the assembly of chromosome 3. The original paper reports 26,898 genes in the full genome (would expect around 2000 genes per chr, so this checks out)
+
 ## Functional annotation
 [Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/functional_annotation.sh)
-eggnog-mapper was used for functional annotation, given the database and the annotated genome from braker
+The structural annotation predicts gene locations, but no information about their function. Functional annotation fills this in by comparing the predicted proteins against a database of known orthologous groups.
+
+eggnog-mapper was used for functional annotation, given the database and the annotated proteins from BRAKER. Of the 2,935 predicted proteins, 1,649 received an eggNOG hit, which provides an orthologous group assignment along with GO terms, KEGG pathways, and PFAM domains where available.
+
 ## Read counting
 [Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/feature_counts.sh)
-Counting features is necessary to run DE analysis. Flags were specified to set it to paired end mode. Looking at the output shows that only 6.3% of the sequences were mapped (again, only chr3)
+In order to run differential expression analysis, the transcriptomic data is first mapped against a reference genome. Then the FeatureCounts tool is used to get a count of how often each respective gene is expressed. When running the tool, flags were specified to set it to paired end mode. Looking at the output shows that only 6.3% of the sequences were mapped to the assembly (which is what we would expect given we have the full spectrum of expressed genes being mapped to only one chromosome). The output is a count table for each gene/sample
 
 ## Differential expression analysis
 [Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/deseq.r)
-DE was run to determine genes that are differently expressed under different heatconditions, and would therefore be candidates for the increased heat resistance. The analysis takes the feature counts and runs statistical analysis to find an answer
+Statistical tools can be used to identify differently expressed genes from the counted features.
+The DESeq2 package in R was used to perform this analysis on the samples collected under different heat conditions. The determined genes show potential candidates for the increased heat resistance in N. Japonicum.
 
 Plotting shows:
 
