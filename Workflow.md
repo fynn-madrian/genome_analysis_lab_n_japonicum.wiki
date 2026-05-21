@@ -138,15 +138,6 @@ strongly induced genes are HSP70 and HSP60, two genes from the Heat-Shock-Protei
 [Downregulated Genes](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/DESeq/DEGs_down_annotated.tsv)<br>
 
 
-## Extra: Synteny analysis [Link to Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/jcvi.txt)<br>
-JCVI was used to compare the chr3 to the genome of another related species (C. XX). After converting the fasta files to the appropriate format, we can do an initial plot:
-making some stylization adjustments and choosing a better suited plot shows:
-
-
-almost all the genes in *N. japonicum* map to XX Chromosome on C XX
-this suggests that this is the equivalent of chr 3 here
-only one small outlier, might be ERROR
-
 ## Conclusion
 
 A polished 13.2 Mb assembly of *N. japonicum* chromosome 3 was produced and
