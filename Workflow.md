@@ -2,7 +2,7 @@
 The exact details and code are linked in the respective sections. This section mainly covers the workflow, important parameters and discusses results. The steps are listed in the order they were performed.
 
 ## Quality Control
-[Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/quality_assesment.sh)
+[Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/quality_assesment.sh)<br>
 Before starting with the analysis it is important to get an understanding of the data. To assess initial data quality, fastQC was run on all the illumina reads, including the RNA-reads. The reads for Chr03 show very good quality, passing almost all the presented categories.
 ![Example Quality DNA](assets/image_qc_dna.png)
 
@@ -13,7 +13,7 @@ Looking into it further, these seem to be expected artifacts for RNA reads as th
 
 
 ## Trimmomatic
-[Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/trim_illumina.sh)
+[Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/trim_illumina.sh)<br>
 Raw sequencing reads contain adapter contamination from library preparation and stretches of low-quality bases which could cause issues further into the analyis. To prevent this, these contaminations need to be trimmed before continuing. To do so, trimmomatic was used with default parameters. Rerunning the quality control after trimmming shows a slight improvement to the sequence quality, but since the quality was already pretty good, nothing major has changed. Checking the output logs also shows that only a small amount was trimmed off the data.
 
 Input Read Pairs: 20979851 Both Surviving: 20736932 (98.84%) Forward Only Surviving: 148104 (0.71%) Reverse Only Surviving: 88038 (0.42%) Dropped: 6777 (0.03%)
@@ -24,8 +24,7 @@ Overall, very few reads were trimmed, which aligns with the already very good qu
 
 ## Genome assembly
 [Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/flye_assembly.sh)<br>
-The goal of genome assembly is to reconstruct the original chromosome sequence from the sequencing reads, which on their own are just short fragments without context. The flye assembler was used to assemble the genome from NanoPore long reads for chromosome 3, since long reads are better suited for resolving repetitive regions and producing contiguous assemblies than short reads alone. The genome size specified for the function call was estimated as 1/13 of the full genome size (assuming roughly equal size for each of the 13 chromosomes)
-TODO: results
+The goal of genome assembly is to reconstruct the original chromosome sequence from the sequencing reads, which on their own are just short fragments without context. The flye assembler was used to assemble the genome from NanoPore long reads for chromosome 3, since long reads are better suited for resolving repetitive regions and producing contiguous assemblies than short reads alone. The genome size specified for the function call was estimated as 1/13 of the full genome size (assuming roughly equal size for each of the 13 chromosomes), which was around 14mbp. The actual size of the assembled genome ended up as 13,239,993bp, made up of 56 contigs.
 
 ## Assembly polishing
 [Sequence Mapping](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/sequence_mapping.sh)
@@ -49,7 +48,7 @@ Across the 13,239,993 bp assembly, Pilon confirmed 92.0% of bases as unchanged a
 These corrections improve the quality of the assembly and will lead to better results from the structural annotation.
 
 ## Assembly evaluation
-[Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/evaluate_assembly.sh)
+[Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/evaluate_assembly.sh)<br>
 To evaluate the quality of the polished assembly, both BUSCO and Quast were used. Quast reports general assembly statistics such as contig counts and N50, while BUSCO checks for the presence of conserved single-copy genes expected to be in the genome.
 
 | Metric | Value |
@@ -81,51 +80,63 @@ Busco checks the assembly for genes that are supposed to be present based on rel
 | Total BUSCO groups searched | 129 |
 
 ## RNA-seq mapping
-[Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/rna_mapping.sh)
+[Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/rna_mapping.sh)<br>
 BRAKER predicts gene structures more accurately when provided with evidence of
 which genome regions are actually transcribed. The RNA-seq reads were mapped to
 the polished assembly with HISAT2 to provide BRAKER with transcript-level evidence. The result is a bam file showing where the RNA reads map on the assembled genome.
 
 ## Repeat masking
-[Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/repeatmasker.sh)
+[Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/repeatmasker.sh)<br>
 Repeat Masking was used to mask out repeating sections of the genome to make annotation easier. Bryophyta was specified and masking was set to soft.
 Repeatmasker requires a library to compare against. Using the built-in tool to find a fitting reference, Bryophyta was specified to check against. The corresponding partition of the DFam library was manually added. However, 0 lineage-specific families, so only general repeats masked, nothing very specific
 
 ## Structural annotation
-[Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/structural_annotation.sh)
+[Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/structural_annotation.sh)<br>
 Structural annotation identifies where genes are located in the assembly and defines their exon-intron structure, turning the raw sequence into something usable for further analysis. BRAKER3 was used for structural annotation, with softmasking specified and the HISAT2 RNA-seq alignments supplied as additional evidence. The masking tells BRAKER to avoid predicting genes in repetitive regions, and the RNA evidence anchors predictions to regions that are actually expressed.
 
 The output shows that 2422 genes were found in the assembly of chromosome 3. The original paper reports 26,898 genes in the full genome (would expect around 2000 genes per chr, so this checks out)
 
 ## Functional annotation
-[Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/functional_annotation.sh)
+[Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/functional_annotation.sh)<br>
 The structural annotation predicts gene locations, but no information about their function. Functional annotation fills this in by comparing the predicted proteins against a database of known orthologous groups.
 
 eggnog-mapper was used for functional annotation, given the database and the annotated proteins from BRAKER. Of the 2,935 predicted proteins, 1,649 received an eggNOG hit, which provides an orthologous group assignment along with GO terms, KEGG pathways, and PFAM domains where available.
 
 ## Read counting
-[Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/feature_counts.sh)
+[Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/feature_counts.sh)<br>
 In order to run differential expression analysis, the transcriptomic data is first mapped against a reference genome. Then the FeatureCounts tool is used to get a count of how often each respective gene is expressed. When running the tool, flags were specified to set it to paired end mode. Looking at the output shows that only 6.3% of the sequences were mapped to the assembly (which is what we would expect given we have the full spectrum of expressed genes being mapped to only one chromosome). The output is a count table for each gene/sample
 
 ## Differential expression analysis
-[Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/deseq.r)
+[Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/deseq.r)<br>
 Statistical tools can be used to identify differently expressed genes from the counted features.
-The DESeq2 package in R was used to perform this analysis on the samples collected under different heat conditions. The determined genes show potential candidates for the increased heat resistance in N. Japonicum.
+The DESeq2 package in R was used to perform this analysis on the samples collected under different heat conditions. The determined genes show potential candidates for the increased heat resistance in N. Japonicum. Running the analysis describing yields the magnitude of the expression difference between conditions and a p-value testing whether that change is statistically significant.
+The genes we are interested in need both a low p-value (< 0.05) and a sufficiently large effect size
+(|log2FC| > 1), which means that it both very differently expressed between the samples and that this difference is statistically significant.
 
-Plotting shows:
+A Principal Component Analysis (PCA) was performed on the variance-stabilised counts as an additioanl check before running DESeq2. The goal is to confirm that replicates of the same condition cluster together, meaning the treatment is the dominant source of variation in the data.
+
 ![PCA](assets/PCA.png)
+
+PC1 (68% variance) cleanly separates Heat from Control. One Control sits apart from the other two on PC2 (19% variance), but since this within-group spread is orthogonal to the treatment axis.
 
 ![Volcano Plot](assets/volcano.png)
 
+The volcano plot summarises the full differential expression result, with each
+point representing one gene. The x-axis shows log2 fold change (positive =
+up-regulated under heat, negative = down-regulated) and the y-axis shows
+-log10(padj), so the most statistically significant genes appear toward the
+top. Dashed lines mark the significance thresholds (padj < 0.05 and
+|log2FC| > 1); points in the upper-left and upper-right corners are the
+genes meeting both criteria. In total, 174 genes were significantly
+up-regulated and 207 down-regulated under heat stress. Among the most
+strongly induced genes are HSP70 and HSP60, two genes from the Heat-Shock-Protein Family.
+(Some More Information on Relevant Genes)
+(Table of top genes, Link to file)
 
 
-Important genes:
-174 Up, 207 down
-
-Comparing this to the findings of the original paper:
 
 ## Extra: Synteny analysis
-[Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/jcvi.txt)
+[Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/jcvi.txt)<br>
 JCVI was used to compare the chr3 to the genome of another related species (C. XX). After converting the fasta files to the appropriate format, we can do an initial plot:
 making some stylization adjustments and choosing a better suited plot shows:
 
