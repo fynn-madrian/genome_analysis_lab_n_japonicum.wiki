@@ -51,7 +51,10 @@ These corrections improve the quality of the assembly and will lead to better re
 
 ## Assembly evaluation
 [Link to Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/evaluate_assembly.sh)<br>
-To evaluate the quality of the polished assembly, both BUSCO and QUAST were used. QUAST reports general assembly statistics such as contig counts and N50, while BUSCO checks for the presence of conserved single-copy genes expected to be in the genome.
+To evaluate the quality of the polished assembly, both BUSCO and QUAST were used.
+
+### QUAST
+QUAST reports general assembly statistics such as contig counts and N50, while BUSCO checks for the presence of conserved single-copy genes expected to be in the genome.
 
 | Metric | Value |
 |---|---|
@@ -68,6 +71,7 @@ To evaluate the quality of the polished assembly, both BUSCO and QUAST were used
 | L50 | 4 |
 | L90 | 14 |
 
+### BUSCO
 Busco checks the assembly for genes that are supposed to be present based on related sequences. This evaluation shows that around 93.8% of expected BUSCO genes were not found. The issue is that for the analysis we are doing, this evaluation is not really all that useful since we only assemble Chr03, which will only contain a small subsection of the genes the tool is looking for.
 
 **BUSCO summary:** C:6.2% [S:5.4%, D:0.8%], F:0.0%, M:93.8%, n:129, E:12.5%
@@ -119,7 +123,6 @@ A Principal Component Analysis (PCA) was performed on the variance-stabilised co
 
 ![PCA](assets/PCA.png)
 
-!TODO
 PC1 (68% variance) cleanly separates Heat from Control. One Control sits apart from the other two on PC2 (19% variance), but since this within-group spread is orthogonal to the treatment axis it does not affect the analysis.
 
 ![Volcano Plot](assets/volcano.png)
