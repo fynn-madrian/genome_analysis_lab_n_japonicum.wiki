@@ -1,6 +1,9 @@
 # Workflow
 The exact details and code are linked in the respective sections. This section mainly covers the workflow, important parameters and discusses results. The steps are listed in the order they were performed.
 
+## Introduction
+
+
 ## Quality Control
 [Link to Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/quality_assesment.sh)<br>
 Before starting with the analysis it is important to get an understanding of the data. To assess initial data quality, FastQC was run on all the illumina reads, including the RNA-reads. The reads for Chr03 show very good quality, passing almost all the presented categories.
@@ -147,3 +150,6 @@ almost all the genes in *N. japonicum* map to XX Chromosome on C XX
 this suggests that this is the equivalent of chr 3 here
 only one small outlier, might be ERROR
 
+## Conclusion
+
+## References
