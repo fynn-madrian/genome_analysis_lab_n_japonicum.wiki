@@ -23,8 +23,10 @@ Overall, very few reads were trimmed, which aligns with the already very good qu
 
 
 ## Genome assembly
-[Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/flye_assembly.sh)
+[Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/flye_assembly.sh).
+
 The goal of genome assembly is to reconstruct the original chromosome sequence from the sequencing reads, which on their own are just short fragments without context. The flye assembler was used to assemble the genome from NanoPore long reads for chromosome 3, since long reads are better suited for resolving repetitive regions and producing contiguous assemblies than short reads alone. The genome size specified for the function call was estimated as 1/13 of the full genome size (assuming roughly equal size for each of the 13 chromosomes)
+TODO: results
 
 ## Assembly polishing
 [Sequence Mapping](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/sequence_mapping.sh)
