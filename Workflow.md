@@ -112,8 +112,7 @@ eggnog-mapper was used for functional annotation, given the database and the ann
 [Link to Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/feature_counts.sh)<br>
 In order to run differential expression analysis, the transcriptomic data is first mapped against a reference genome. Then the featureCounts tool is used to get a count of how often each respective gene is expressed. When running the tool, flags were specified to set it to paired end mode. Looking at the output shows that only 6.3% of the sequences were mapped to the assembly (which is what we would expect given we have the full spectrum of expressed genes being mapped to only one chromosome). The output is a count table for each gene/sample
 
-## Differential expression analysis
-[Link to Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/deseq.r)<br>
+## Differential expression analysis [Link to Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/deseq.r)<br>
 Statistical tools can be used to identify differently expressed genes from the counted features.
 The DESeq2 package in R was used to perform this analysis on the samples collected under different heat conditions. The determined genes show potential candidates for the increased heat resistance in *N. japonicum*. Running the analysis yields the magnitude of the expression difference between conditions and a p-value testing whether that change is statistically significant.
 The genes we are interested in need both a low p-value (< 0.05) and a sufficiently large effect size
