@@ -130,7 +130,7 @@ up-regulated and 207 down-regulated under heat stress.
 ![Volcano Plot](assets/volcano.png)
 
 ### Top differentially expressed genes
-The 20 most significant DEGs by adjusted p-value are shown below, sorted by padj. Many of the strongest hits do not have functional annotations from eggNOG, which is consistent with the original paper's observation that *N. japonicum* contains a large fraction of lineage-specific genes without orthologs in other species. These unannotated genes represent potentially interesting candidates for further investigation.
+The 10 most significant DEGs by adjusted p-value are shown below, sorted by padj. Many of the strongest hits do not have functional annotations from eggNOG, which is consistent with the original paper's observation that *N. japonicum* contains a large fraction of lineage-specific genes without orthologs in other species. These unannotated genes represent potentially interesting candidates for further investigation.
 
 | Rank | log2FC | p-value | padj | Description |
 |---:|---:|---:|---:|---|
@@ -144,25 +144,34 @@ The 20 most significant DEGs by adjusted p-value are shown below, sorted by padj
 | 8 | +5.26 | 5.7e-14 | 6.9e-12 | Methyltransferase FkbM domain |
 | 9 | +3.84 | 8.3e-14 | 9.2e-12 | NA |
 | 10 | +2.38 | 1.8e-13 | 1.7e-11 | Vasohibin |
-| 11 | +4.35 | 3.0e-13 | 2.7e-11 | Lipase class 3 family protein |
-| 12 | +5.00 | 3.7e-12 | 2.5e-10 | NA |
-| 13 | +3.22 | 1.0e-11 | 6.8e-10 | NA |
-| 14 | +5.08 | 1.2e-11 | 7.3e-10 | NA |
-| 15 | +3.32 | 1.3e-11 | 8.0e-10 | Factor Y subunit |
-| 16 | +9.74 | 8.6e-11 | 4.6e-09 | Histone H2A |
-| 17 | +3.47 | 9.0e-11 | 4.6e-09 | BAG family molecular chaperone regulator |
-| 18 | +2.98 | 1.6e-10 | 8.0e-09 | BI1 family |
-| 19 | +2.20 | 2.6e-10 | 1.2e-08 | Glu/Leu/Phe/Val dehydrogenases family |
-| 20 | +9.78 | 3.9e-10 | 1.6e-08 | NA |
+
+[Upregulated Genes](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/DESeq/DEGs_up_annotated.tsv) | [Downregulated Genes](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/DESeq/DEGs_down_annotated.tsv)
 
 ### Genes relevant to heat tolerance
 Among the most
 strongly induced genes are HSP70 and HSP60, two genes from the Heat-Shock-Protein Family.
 
 
-[Upregulated Genes](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/DESeq/DEGs_up_annotated.tsv) | [Downregulated Genes](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/DESeq/DEGs_down_annotated.tsv)
+ were enriched in the GO terms closely
+related to heat stress, such as“protein folding”
+,
+“response to
+heat”
+,
+“response to reactive oxygen species”, and“response to
+hydrogen peroxide” at all stages
 
 
+
+
+elated to“photosynthesis”
+,
+“ATP synthesis”
+,
+“cell wall remodeling”
+,
+“transmembrane
+transport”, and“response to fungus”
 ## Conclusion
 
 A polished 13.2 Mb assembly of *N. japonicum* chromosome 3 was produced and
