@@ -210,7 +210,8 @@ The chromosome 3 DEG list contains members of several gene families that Zhou et
 ## Extra: Synteny analysis | [Link to Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/jcvi.txt)<br>
 JCVI was used to compare the chr3 to the genome of another related species (C. XX). After converting the fasta files to the appropriate format, we can do an initial plot:
 making some stylization adjustments and choosing a better suited plot shows:
-
+  48 CM026424.1
+   2 CM026421.1
 
 almost all the genes in *N. japonicum* map to XX Chromosome on C XX
 this suggests that this is the equivalent of chr 3 here
