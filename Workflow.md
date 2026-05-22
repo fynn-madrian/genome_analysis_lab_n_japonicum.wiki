@@ -208,15 +208,22 @@ The chromosome 3 DEG list contains members of several gene families that Zhou et
 
 
 ## Extra: Synteny analysis | [Link to Code](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/jcvi.txt)<br>
-JCVI was used to compare the chr3 to the genome of another related species (C. XX). After converting the fasta files to the appropriate format, we can do an initial plot:
-making some stylization adjustments and choosing a better suited plot shows:
-  48 CM026424.1
-   2 CM026421.1
+Synteny analysis compares gene order between related species to identify conserved chromosomal regions and infer evolutionary relationships. JCVI was used to compare chromosome 3 of *N. japonicum* against the genome of the related moss *Ceratodon purpureus* (GG1), following the approach of the original paper. After converting the FASTA and GFF files to the formats required by JCVI, an all-by-all LAST comparison was run and tandem duplications and weak hits were filtered out. An initial dotplot was generated to inspect the overall homology pattern:
 
-almost all the genes in *N. japonicum* map to XX Chromosome on C XX
-this suggests that this is the equivalent of chr 3 here
-only one small outlier, might be ERROR
+![dotplot](assets/n_japonicum.c_purpureos-1.png)
 
+A karyotype plot was also produced after some stylization adjustments to better visualise the syntenic blocks across the two genomes:
+
+![Karyotype](assets/karyotype-1.png)
+
+To determine which *C. purpureus* chromosome our contigs map to, the syntenic gene endpoints were counted per *C. purpureus* contig:
+
+| Accession | Chromosome | Anchor count |
+|---|---|---:|
+| CM026424.1 | Chromosome 4 | 48 |
+| CM026421.1 | Chromosome 1 | 2  |
+
+This suggests that *N. japonicum* chr3 is homologous to *C. purpureus* chr4, with only 2 outlier anchors likely representing noise.
 ## Conclusion
 
 A polished 13.2 Mb assembly of *N. japonicum* chromosome 3 was produced and
