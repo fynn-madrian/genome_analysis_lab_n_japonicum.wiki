@@ -145,42 +145,72 @@ The 10 most significant DEGs by adjusted p-value are shown below, sorted by padj
 | 9 | +3.84 | 8.3e-14 | 9.2e-12 | NA |
 | 10 | +2.38 | 1.8e-13 | 1.7e-11 | Vasohibin |
 
-[Upregulated Genes](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/DESeq/DEGs_up_annotated.tsv) | [Downregulated Genes](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/DESeq/DEGs_down_annotated.tsv)
 
-### Genes relevant to heat tolerance
-Among the most
-strongly induced genes are HSP70 and HSP60, two genes from the Heat-Shock-Protein Family.
+**Top 10 up-regulated by log2 fold change:**
+[Full Table](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/DESeq/DEGs_up_annotated.tsv)
+
+| Rank | Gene | log2FC | padj | Description |
+|---:|---|---:|---:|---|
+| 1 | g1076 | +9.78 | 1.6e-08 | *no annotation* |
+| 2 | g1109 | +9.74 | 4.6e-09 | Histone H2A |
+| 3 | g696 | +8.31 | 1.2e-05 | Receptor for Ubiquitination Targets |
+| 4 | g1515 | +6.04 | 6.2e-03 | *no annotation* |
+| 5 | g1337 | +5.98 | 3.9e-08 | *no annotation* |
+| 6 | g369 | +5.64 | 4.7e-13 | *no annotation* |
+| 7 | g17 | +5.26 | 6.9e-12 | Methyltransferase FkbM domain |
+| 8 | g2143 | +5.12 | 2.1e-05 | *no annotation* |
+| 9 | g1870 | +5.08 | 7.3e-10 | *no annotation* |
+| 10 | g1229 | +5.07 | 2.3e-18 | *no annotation* |
+
+**Top 10 down-regulated by log2 fold change:**
+ [Full Table](https://github.com/fynn-madrian/genome_analysis_lab_n_japonicum/blob/main/DESeq/DEGs_down_annotated.tsv)
+
+| Rank | Gene | log2FC | padj | Description |
+|---:|---|---:|---:|---|
+| 1 | g177 | -10.74 | 2.3e-10 | Legume lectin domain (lectin receptor kinase) |
+| 2 | g1255 | -8.98 | 1.0e-05 | DNA binding |
+| 3 | g2319 | -7.87 | 1.6e-04 | *no annotation* |
+| 4 | g762 | -6.69 | 9.9e-07 | *no annotation* |
+| 5 | g2292 | -6.12 | 1.7e-11 | WRKY Transcription Factor |
+| 6 | g213 | -5.01 | 1.4e-08 | *no annotation* |
+| 7 | g666 | -4.93 | 9.9e-08 | CSC1-like protein ERD4 |
+| 8 | g967 | -4.69 | 3.7e-09 | Domain of unknown function |
+| 9 | g1426 | -4.18 | 6.9e-12 | Remorin-like |
+| 10 | g1031 | -4.17 | 2.7e-08 | EamA-like transporter family |
+
+### Genes potentially relevant to heat tolerance
+The chromosome 3 DEG list contains members of several gene families that Zhou et al. (2023) identify as central to the *N. japonicum* heat response: heat shock proteins (up), light-harvesting complex proteins (down), and PPR genes (mixed).
 
 
- were enriched in the GO terms closely
-related to heat stress, such as“protein folding”
-,
-“response to
-heat”
-,
-“response to reactive oxygen species”, and“response to
-hydrogen peroxide” at all stages
+**Heat shock proteins and chaperones (up-regulated):**
 
+| Gene | log2FC | padj | Name | Description | PFAMs |
+|---|---:|---:|---|---|---|
+| g348  | +4.17 | 6.9e-14 | — | Heat shock protein 70 family | HSP70 |
+| g2025 | +3.41 | 4.9e-12 | — | Chaperonin (HSP60) family | Cpn60_TCP1 |
+| g393  | +3.47 | 4.6e-09 | BAG6 | BAG family molecular chaperone regulator | BAG, IQ |
+| g1984 | +1.88 | 3.7e-06 | — | DnaJ homolog subfamily B member | DnaJ, DnaJ_C |
+| g1850 | +1.00 | 2.9e-02 | — | Chaperone protein DnaJ | DUF3395, DnaJ |
 
+**Light-harvesting complex (down-regulated):**
 
+| Gene | log2FC | padj | Name | Description | PFAMs |
+|---|---:|---:|---|---|---|
+| g2240 | -2.11 | 5.9e-06 | Lhcb2-1 | Light-harvesting complex (LHC) — captures and delivers excitation energy to photosystems | Chloroa_b-bind |
+| g2239 | -1.72 | 2.9e-04 | Lhcb2-1 | Light-harvesting complex (LHC) — captures and delivers excitation energy to photosystems | Chloroa_b-bind |
 
-elated to“photosynthesis”
-,
-“ATP synthesis”
-,
-“cell wall remodeling”
-,
-“transmembrane
-transport”, and“response to fungus”
+**Pentatricopeptide repeat (PPR) genes:**
+
+| Gene | log2FC | padj | Description | PFAMs |
+|---|---:|---:|---|---|
+| g16   | +1.40 | 2.6e-02 | Pentatricopeptide repeat-containing protein | PPR, PPR_2, PPR_3 |
+| g1027 | -1.50 | 6.4e-04 | Pentatricopeptide repeat-containing protein | Cyclin_C, PPR, PPR_2, PPR_3 |
+
 ## Conclusion
 
 A polished 13.2 Mb assembly of *N. japonicum* chromosome 3 was produced and
 annotated, yielding 2,422 predicted genes. Differential expression analysis
-identified 381 DEGs (174 up, 207 down) under heat stress,
-
-!!!
-with HSP70 and
-HSP60 among the most strongly induced.
+found 381 DEGs (174 up, 207 down) under heat stress, and genes potentially relevant to heat resistance were identified and compared to the ones found in the original paper.
 
 ## References
 
